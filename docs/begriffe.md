@@ -1,4 +1,4 @@
-# Offenes Floorball-Vokabular – v0.1.1
+# Offenes Floorball-Vokabular – v0.1.2
 
 Bequemer zum Stöbern: die [interaktive Begriffsübersicht](https://jarse32.github.io/Open-Floorball-Vocabulary/?lang=de).
 
@@ -264,11 +264,11 @@ _Nur bei Gegentoren._
 
 Welche Facetten ein Tool abfragt und wie tief.
 
-- **Basis:** Schnelles Taggen für Vereine: nur die Pflichtfacetten auf oberster Ebene, dazu was sich automatisch ableiten lässt. Wenige Sekunden pro Tor.
-- **Trainer:** Für die Trainingsarbeit: alle Ebenen der Pflichtfacetten, dazu Standardsituation, Ballgewinn-Zone, Abschlusssituation, Abschlusszone, Zusatzmerkmale und Fehlerursache bei Gegentoren.
-- **Analyse:** Vollständige Analyse, z. B. für Forschung oder Scouting: alle Facetten auf allen Ebenen und alle Rohfelder.
+- **Basis:** Nur die Pflichtfacetten auf oberster Ebene, dazu was sich automatisch ableiten lässt. Wenige Sekunden pro Tor – für Vereine und schnelle Statistik.
+- **Erweitert:** Alle Ebenen der Pflichtfacetten, dazu Standardsituation, Ballgewinn-Zone, Abschlusssituation, Abschlusszone, Zusatzmerkmale und Fehlerursache bei Gegentoren – für Training und Spielanalyse.
+- **Detail:** Alle Facetten auf allen Ebenen und alle Rohfelder – für Forschung und Scouting.
 
-| Facette | Basis | Trainer | Analyse |
+| Facette | Basis | Erweitert | Detail |
 |---|---|---|---|
 | Spielstärke | oberste Ebene | alle Ebenen | alle Ebenen |
 | Spielkontext | alle Ebenen | alle Ebenen | alle Ebenen |

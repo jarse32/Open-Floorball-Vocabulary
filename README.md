@@ -27,9 +27,9 @@ A goal can be a *power play* goal from a *counter attack* with a *drag shot* aft
 
 | Profile | Effort per goal |
 |---|---|
-| **Basic** | 3 clicks: origin, shot technique, last pass |
-| **Coach** | about 5–8 clicks, more detail |
-| **Analysis** | everything, for research and scouting |
+| **Basic** | 3 clicks: origin, shot technique, last pass – for clubs and quick statistics |
+| **Extended** | about 5–8 clicks, for coaching and match analysis |
+| **Detailed** | everything, for research and scouting |
 
 Strength state and game context come from league data without a click. All profiles share one vocabulary, so their data fits together.
 

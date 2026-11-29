@@ -11,7 +11,7 @@ The vocabulary lives in one file, [`vocabulary/floorball-goals.json`](vocabulary
 - **Facets** are independent questions about a goal (origin, shot technique, last pass …). Each is single-select, except the additional features.
 - **Terms** (`concepts`) belong to one facet and may have a broader term (`broader`). Data tagged at a detailed level can always be analysed at the broader level.
 - **Raw fields** are measurable values (`pass_count`, `shot_location`, `time_to_goal_s`, `players_involved`) from which categories are calculated.
-- **Profiles** (`basic`, `coach`, `analysis`) say per facet whether a tool asks it: `off`, `top` (top level only) or `all`. `askWhen` makes a facet conditional, e.g. the set piece is only asked after origin = set piece. `perspective: against` marks facets only for goals against.
+- **Profiles** (`basic`, `extended`, `detailed`) say per facet whether a tool asks it: `off`, `top` (top level only) or `all`. `askWhen` makes a facet conditional, e.g. the set piece is only asked after origin = set piece. `perspective: against` marks facets only for goals against.
 - **Languages** declare each language's status: `required` (English, German), `reviewed` or `draft`. Tools fall back to English where a text is missing.
 - **Mappings** link terms to other classifications, currently the KIHU goal analysis of the 2016 World Championships. See [docs/kihu-mapping.md](docs/kihu-mapping.md).
 

@@ -186,7 +186,7 @@ def check_consistency(data: dict) -> None:
                 for pid, v in fp.items():
                     if v != "off" and dep.get(pid) == "off":
                         errors.append(f"Facet {fid}: asked in profile '{pid}', but its condition facet {aw['facet']} is off there.")
-    # Profile sollten von Basis nach Analyse nicht weniger fragen
+    # Profile sollten von Basis nach Detail nicht weniger fragen
     levels = {"off": 0, "top": 1, "all": 2}
     pids = list(profiles)
     for fid, f in facets.items():

@@ -27,9 +27,9 @@ Ein Tor kann gleichzeitig ein *Überzahltor* nach *Konter* sein, mit einem *Schl
 
 | Profil | Aufwand pro Tor |
 |---|---|
-| **Basis** | 3 Klicks: Entstehung, Schusstechnik, letzte Vorlage |
-| **Trainer** | etwa 5–8 Klicks, mehr Details |
-| **Analyse** | alles, für Forschung und Scouting |
+| **Basis** | 3 Klicks: Entstehung, Schusstechnik, letzte Vorlage – für Vereine und schnelle Statistik |
+| **Erweitert** | etwa 5–8 Klicks, für Training und Spielanalyse |
+| **Detail** | alles, für Forschung und Scouting |
 
 Spielstärke und Spielkontext kommen ohne Klick aus den Ligadaten. Alle Profile nutzen dasselbe Vokabular, ihre Daten passen also zusammen.
 

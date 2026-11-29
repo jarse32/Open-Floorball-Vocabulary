@@ -2,7 +2,10 @@
 
 All changes to the vocabulary are documented here. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning according to [SemVer](https://semver.org/). Entries are in English; German labels and definitions are part of the vocabulary itself.
 
-## [Unreleased]
+## [0.1.2] – 2026-11-29
+
+### Changed
+- Tagging profiles renamed by level of detail, so names and IDs follow one logic: **Basic · Extended · Detailed** (`basic`, `extended`, `detailed`), previously Basic · Coach · Analysis (`basic`, `coach`, `analysis`). The intended audience is now part of each profile's description. Tools using the old profile IDs need to be updated.
 
 ### Documentation
 - Scope section in the READMEs: the vocabulary starts with goals; all shots are the next planned module.
@@ -16,7 +19,7 @@ All changes to the vocabulary are documented here. Format based on [Keep a Chang
 
 ### Changed
 - `fb:strength.even`: definition clarified – even strength counts field players only; whether a goal is empty is captured by the additional features. Consistent with the strength-state logic of 0.1.0.
-- Facet `zone` is no longer marked as derivable: it can only be calculated when shot coordinates are captured (analysis profile), otherwise it is tagged by hand.
+- Facet `zone` is no longer marked as derivable: it can only be calculated when shot coordinates are captured (most detailed profile), otherwise it is tagged by hand.
 
 ### Documentation
 - Interactive term browser on GitHub Pages (`site/`), with search, language switch and profile filter.

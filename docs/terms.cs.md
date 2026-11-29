@@ -1,4 +1,4 @@
-# Open Floorball Vocabulary – v0.1.1
+# Open Floorball Vocabulary – v0.1.2
 
 Easier to browse: the [interactive term browser](https://jarse32.github.io/Open-Floorball-Vocabulary/).
 
@@ -266,11 +266,11 @@ _Only for goals against._
 
 Which facets a tool asks, and how deep.
 
-- **Základní:** Quick tagging for clubs: only the required facets at top level, plus what can be derived automatically. A few seconds per goal.
-- **Trenér:** For coaching: all levels of the required facets, plus set piece, turnover zone, finishing situation, shot zone, additional features and error cause for goals against.
-- **Analýza:** Full analysis, e.g. for research or scouting: all facets at all levels and all raw fields.
+- **Základní:** Only the required facets at top level, plus what can be derived automatically. A few seconds per goal – for clubs and quick statistics.
+- **Rozšířený:** All levels of the required facets, plus set piece, turnover zone, finishing situation, shot zone, additional features and error cause for goals against – for coaching and match analysis.
+- **Podrobný:** All facets at all levels and all raw fields – for research and scouting.
 
-| Facet | Základní | Trenér | Analýza |
+| Facet | Základní | Rozšířený | Podrobný |
 |---|---|---|---|
 | Početní stav | top level | all levels | all levels |
 | Kontext zápasu | all levels | all levels | all levels |

@@ -1,46 +1,47 @@
 #!/usr/bin/env python3
-"""Erzeugt aus dem Vokabular eine lesbare Markdown-Übersicht in einer Sprache.
+"""Erzeugt aus dem Vokabular lesbare Markdown-Seiten.
 
 Aufruf:
+    python scripts/build_docs.py vocabulary/floorball-goals.json --all
     python scripts/build_docs.py vocabulary/floorball-goals.json docs/terms.md en
-    python scripts/build_docs.py vocabulary/floorball-goals.json docs/begriffe.md de
-    python scripts/build_docs.py vocabulary/floorball-goals.json docs/terms.sv.md sv
-    python scripts/build_docs.py vocabulary/floorball-goals.json --all   (alle deklarierten Sprachen)
 
+--all schreibt eine Begriffsliste je deklarierter Sprache und docs/kihu-mapping.md.
 Fehlt ein Text in der gewünschten Sprache, wird die englische Fassung verwendet.
 """
 import json
 import sys
 from pathlib import Path
 
+BROWSER = "https://jarse32.github.io/Open-Floorball-Vocabulary/"
+
 # Oberflächentexte; Sprachen ohne eigene Einträge nutzen Englisch
 T = {
     "en": {
-        "version": "Version", "auto": "This page is generated automatically from `vocabulary/floorball-goals.json`. Please do not edit it by hand.",
-        "facets": "Facets", "facet": "Facet", "sel": "Selection", "req": "Required", "der": "Derivable",
-        "single": "single", "multi": "multiple", "yes": "yes",
-        "raw": "Raw fields", "raw_intro": "Measurable values from which categories are calculated. Thresholds may change, raw data stays valid.",
-        "deprecated": "deprecated since", "replaced": "replaced by", "note": "Note", "also": "Also",
-        "mapping": "Alignment", "ext": "External term", "rel": "Relation", "here": "Term here", "source": "Source",
-        "profiles": "Tagging profiles", "profiles_intro": "Which facets a tagging tool asks for, and how deep. All profiles use the same vocabulary, so their data can be analysed together at the shared level.",
-        "lv_off": "–", "lv_top": "top level", "lv_all": "all levels", "asked": "Asked only if", "against": "Only for goals against.", "raw_in": "Raw fields",
-        "other_versions": "Other languages",
-        "draft": "⚠️ **Draft translation.** The labels in this language have not been reviewed by native floorball experts yet. Definitions are shown in English. Corrections are very welcome: [open a translation issue](../../../issues/new/choose).",
+        "auto": "Generated from `vocabulary/floorball-goals.json` – please do not edit by hand.",
+        "browser": "Easier to browse: the [interactive term browser]({url}).",
+        "contents": "Contents", "term": "Term", "def": "Definition", "id": "ID",
+        "required": "required", "multi": "multiple choice", "derivable": "derivable from league data",
+        "asked": "Asked only if", "against": "Only for goals against.",
+        "also": "Also", "note": "Note", "deprecated": "deprecated since", "replaced": "replaced by",
+        "profiles": "Tagging profiles", "profiles_intro": "Which facets a tool asks, and how deep.",
+        "facet": "Facet", "lv_off": "–", "lv_top": "top level", "lv_all": "all levels",
+        "raw": "Raw fields", "raw_intro": "Measurable values from which categories are calculated.",
+        "other": "Other languages",
+        "draft": "⚠️ **Draft translation.** These labels have not been reviewed by native floorball experts yet. Definitions are shown in English. [Help improve them](../../../issues/new/choose).",
     },
     "de": {
-        "version": "Version", "auto": "Diese Seite wird automatisch aus `vocabulary/floorball-goals.json` erzeugt. Bitte nicht von Hand bearbeiten.",
-        "facets": "Facetten", "facet": "Facette", "sel": "Auswahl", "req": "Pflicht", "der": "Ableitbar",
-        "single": "Einfach", "multi": "Mehrfach", "yes": "ja",
-        "raw": "Rohfelder", "raw_intro": "Messbare Werte, aus denen Kategorien berechnet werden. Schwellen können sich ändern, die Rohdaten bleiben gültig.",
-        "deprecated": "veraltet seit", "replaced": "ersetzt durch", "note": "Hinweis", "also": "Auch",
-        "mapping": "Abgleich", "ext": "Externer Begriff", "rel": "Beziehung", "here": "Begriff hier", "source": "Quelle",
-        "profiles": "Tagging-Profile", "profiles_intro": "Welche Facetten ein Tagging-Tool abfragt und wie tief. Alle Profile nutzen dasselbe Vokabular, ihre Daten lassen sich also auf der gemeinsamen Ebene zusammen auswerten.",
-        "lv_off": "–", "lv_top": "oberste Ebene", "lv_all": "alle Ebenen", "asked": "Nur gefragt, wenn", "against": "Nur bei Gegentoren.", "raw_in": "Rohfelder",
-        "other_versions": "Andere Sprachen",
-        "draft": "",
+        "auto": "Erzeugt aus `vocabulary/floorball-goals.json` – bitte nicht von Hand bearbeiten.",
+        "browser": "Bequemer zum Stöbern: die [interaktive Begriffsübersicht]({url}?lang=de).",
+        "contents": "Inhalt", "term": "Begriff", "def": "Definition", "id": "ID",
+        "required": "Pflicht", "multi": "Mehrfachauswahl", "derivable": "aus Ligadaten ableitbar",
+        "asked": "Nur gefragt, wenn", "against": "Nur bei Gegentoren.",
+        "also": "Auch", "note": "Hinweis", "deprecated": "veraltet seit", "replaced": "ersetzt durch",
+        "profiles": "Tagging-Profile", "profiles_intro": "Welche Facetten ein Tool abfragt und wie tief.",
+        "facet": "Facette", "lv_off": "–", "lv_top": "oberste Ebene", "lv_all": "alle Ebenen",
+        "raw": "Rohfelder", "raw_intro": "Messbare Werte, aus denen Kategorien berechnet werden.",
+        "other": "Andere Sprachen", "draft": "",
     },
 }
-# Dateinamen der Doku je Sprache
 DOC_FILE = {"en": "terms.md", "de": "begriffe.md"}
 
 
@@ -48,111 +49,140 @@ def doc_file(code: str) -> str:
     return DOC_FILE.get(code, f"terms.{code}.md")
 
 
-def main(src: str, dst: str, lang: str = "en") -> None:
+def esc(s: str) -> str:
+    # Senkrechte Striche würden Markdown-Tabellen zerschießen
+    return s.replace("|", "\\|")
+
+
+def build_terms(data: dict, dst: str, lang: str) -> None:
     t = T.get(lang, T["en"])
-    data = json.loads(Path(src).read_text(encoding="utf-8"))
     langs = {l["code"]: l for l in data["languages"]}
-    status = langs.get(lang, {}).get("status")
+    other = "de" if lang == "en" else "en"
 
     def tr(obj: dict) -> str:
-        # Text in der Zielsprache, sonst Englisch
         return obj.get(lang) or obj["en"]
 
-    # Zweitsprache in Klammern: Englisch, auf der englischen Seite Deutsch
-    other = "de" if lang == "en" else "en"
     concepts = data["concepts"]
-    schemes = {s["id"]: s["id"].upper() for s in data.get("mappingSchemes", [])}
+    by = {c["id"]: c for c in concepts}
+    facets = data["facets"]
     links = " · ".join(f"[{l['name']}]({doc_file(c)})" for c, l in langs.items() if c != lang)
-    lines = [f"# {tr(data['title'])} – {t['version']} {data['version']}", "", f"> {t['auto']}", "",
-             f"{t['other_versions']}: {links}", ""]
-    if status == "draft":
-        lines += [T["en"]["draft"], ""]
-    lines += [tr(data.get("description", {"en": ""})), "",
-              f"## {t['facets']}", "",
-              f"| {t['facet']} | {t['sel']} | {t['req']} | {t['der']} |", "|---|---|---|---|"]
-    for f in data["facets"]:
-        lines.append(
-            f"| [{tr(f['label'])}](#{f['id']}) | {t[f['cardinality']]} | "
-            f"{t['yes'] if f['required'] else '–'} | {t['yes'] if f['derivable'] else '–'} |")
 
-    # Tagging-Profile als Matrix Facette × Profil
+    L = [f"# {tr(data['title'])} – v{data['version']}", "",
+         t["browser"].format(url=BROWSER), "", f"{t['other']}: {links}", ""]
+    if langs.get(lang, {}).get("status") == "draft":
+        L += [T["en"]["draft"], ""]
+
+    # Inhaltsverzeichnis nach Phasen
+    L += [f"## {t['contents']}", ""]
+    for ph in data.get("phases", []):
+        items = " · ".join(f"[{tr(f['label'])}](#{f['id']})" for f in facets if f.get("phase") == ph["id"])
+        L.append(f"- **{tr(ph['label'])}:** {items}")
+    L += [f"- [{t['profiles']}](#profiles) · [{t['raw']}](#raw-fields)", ""]
+
+    # Facetten je Phase, Begriffe als Tabelle
+    for ph in data.get("phases", []):
+        L += ["", f"## {tr(ph['label'])}", ""]
+        for f in [f for f in facets if f.get("phase") == ph["id"]]:
+            flags = []
+            if f["required"]:
+                flags.append(f"**{t['required']}**")
+            if f["cardinality"] == "multi":
+                flags.append(t["multi"])
+            if f["derivable"]:
+                flags.append(t["derivable"])
+            L += [f'<a id="{f["id"]}"></a>', f"### {tr(f['label'])}", "", tr(f["definition"]), ""]
+            if flags:
+                L += ["_" + " · ".join(flags) + "_", ""]
+            if f.get("askWhen"):
+                names = ", ".join(tr(by[c]["label"]) for c in f["askWhen"]["concepts"])
+                fl = tr(next(x["label"] for x in facets if x["id"] == f["askWhen"]["facet"]))
+                L += [f"_{t['asked']} {fl} = {names}._", ""]
+            if f.get("perspective") == "against":
+                L += [f"_{t['against']}_", ""]
+            L += [f"| {t['term']} | {langs[other]['name']} | {t['def']} | {t['id']} |", "|---|---|---|---|"]
+            items = [c for c in concepts if c["facet"] == f["id"]]
+
+            # Oberbegriffe, darunter eingerückt ihre Unterbegriffe
+            def emit(parent, depth):
+                for c in items:
+                    if c.get("broader") != parent:
+                        continue
+                    name = tr(c["label"])
+                    name = f"~~{name}~~" if c["status"] == "deprecated" else (f"**{name}**" if depth == 0 else name)
+                    prefix = "&nbsp;&nbsp;&nbsp;&nbsp;" * depth + ("↳ " if depth else "")
+                    extra = []
+                    alts = [a.get(lang) or a.get("en") for a in c.get("altLabels", []) if a.get(lang) or a.get("en")]
+                    if alts:
+                        extra.append(f"_{t['also']}: {', '.join(alts)}_")
+                    if c.get("notes"):
+                        extra.append(f"_{t['note']}: {tr(c['notes'])}_")
+                    if c["status"] == "deprecated":
+                        dep = f"_{t['deprecated']} {c.get('deprecatedIn')}"
+                        dep += f", {t['replaced']} `{c['replacedBy']}`_" if c.get("replacedBy") else "_"
+                        extra.append(dep)
+                    definition = tr(c["definition"]) + ("<br>" + "<br>".join(extra) if extra else "")
+                    L.append(f"| {prefix}{esc(name)} | {esc(c['label'][other])} | {esc(definition)} | `{c['id']}` |")
+                    emit(c["id"], depth + 1)
+
+            emit(None, 0)
+            L.append("")
+
+    # Profile als Matrix
     profiles = data.get("profiles", [])
-    if profiles:
-        lines += ["", f"## {t['profiles']}", "", t["profiles_intro"], ""]
-        for pr in profiles:
-            raw = ", ".join(f"`{r}`" for r in pr.get("rawFields", [])) or "–"
-            lines.append(f"- **{tr(pr['label'])}**: {tr(pr['definition'])} {t['raw_in']}: {raw}")
-        lines += ["", "| " + t["facet"] + " | " + " | ".join(tr(pr["label"]) for pr in profiles) + " |",
-                  "|---|" + "---|" * len(profiles)]
-        for f in data["facets"]:
-            cells = [t["lv_" + f["profiles"][pr["id"]]] for pr in profiles]
-            lines.append(f"| {tr(f['label'])} | " + " | ".join(cells) + " |")
+    L += ["", '<a id="profiles"></a>', f"## {t['profiles']}", "", t["profiles_intro"], ""]
+    for pr in profiles:
+        L.append(f"- **{tr(pr['label'])}:** {tr(pr['definition'])}")
+    L += ["", f"| {t['facet']} | " + " | ".join(tr(pr["label"]) for pr in profiles) + " |",
+          "|---|" + "---|" * len(profiles)]
+    for f in facets:
+        L.append(f"| {tr(f['label'])} | " + " | ".join(t["lv_" + f["profiles"][pr["id"]]] for pr in profiles) + " |")
 
-    if data.get("rawFields"):
-        lines += ["", f"## {t['raw']}", "", t["raw_intro"], ""]
-        for r in data["rawFields"]:
-            lines.append(f"- **`{r['id']}`** ({r['type']}) – {tr(r['label'])}: {tr(r['definition'])}")
+    # Rohfelder
+    L += ["", '<a id="raw-fields"></a>', f"## {t['raw']}", "", t["raw_intro"], ""]
+    for r in data.get("rawFields", []):
+        L.append(f"- **`{r['id']}`** – {tr(r['label'])}: {tr(r['definition'])}")
 
-    for f in data["facets"]:
-        lines += ["", f'<a id="{f["id"]}"></a>', f"## {tr(f['label'])} ({f['label'][other]})", "",
-                  tr(f["definition"]), ""]
-        if f.get("askWhen"):
-            names = ", ".join(tr(next(c["label"] for c in concepts if c["id"] == cid)) for cid in f["askWhen"]["concepts"])
-            fl = tr(next(x["label"] for x in data["facets"] if x["id"] == f["askWhen"]["facet"]))
-            lines += [f"_{t['asked']} {fl} = {names}._", ""]
-        if f.get("perspective") == "against":
-            lines += [f"_{t['against']}_", ""]
-        items = [c for c in concepts if c["facet"] == f["id"]]
+    L += ["", "---", f"_{t['auto']}_"]
+    Path(dst).parent.mkdir(parents=True, exist_ok=True)
+    Path(dst).write_text("\n".join(L) + "\n", encoding="utf-8")
+    print(f"Docs written: {dst}")
 
-        # Begriffe hierarchisch ausgeben: erst Oberbegriffe, dann Unterbegriffe eingerückt
-        def emit(parent, depth):
-            for c in items:
-                if c.get("broader") != parent:
-                    continue
-                ind = "  " * depth
-                old = c["status"] == "deprecated"
-                name = f"~~{tr(c['label'])}~~" if old else f"**{tr(c['label'])}**"
-                extra = ""
-                if old:
-                    extra = f" _({t['deprecated']} {c.get('deprecatedIn')}"
-                    extra += f", {t['replaced']} `{c['replacedBy']}`)_" if c.get("replacedBy") else ")_"
-                lines.append(f"{ind}- {name} · _{c['label'][other]}_ · `{c['id']}`{extra}  ")
-                lines.append(f"{ind}  {tr(c['definition'])}  ")
-                alts = [a.get(lang) or a.get("en") for a in c.get("altLabels", []) if a.get(lang) or a.get("en")]
-                if alts:
-                    lines.append(f"{ind}  _{t['also']}: {', '.join(alts)}_  ")
-                if c.get("notes"):
-                    lines.append(f"{ind}  _{t['note']}: {tr(c['notes'])}_  ")
-                for m in c.get("mappings", []):
-                    lines.append(f"{ind}  ↔ {schemes[m['scheme']]}: “{m['label']}” ({m['match']})  ")
-                emit(c["id"], depth + 1)
 
-        emit(None, 0)
-
-    # Abgleichstabellen je externem Schema
+def build_mapping(data: dict, dst: str) -> None:
+    # Abgleichstabellen je externem Schema, zweisprachig
+    concepts = data["concepts"]
+    facets = {f["id"]: f for f in data["facets"]}
+    L = ["# Alignment with external classifications / Abgleich mit externen Systematiken", "",
+         "Relations follow SKOS: `exactMatch` same meaning · `closeMatch` very similar · "
+         "`broadMatch` external term is broader · `narrowMatch` external term is narrower · `relatedMatch` related.", "",
+         "Beziehungen nach SKOS: `exactMatch` gleiche Bedeutung · `closeMatch` sehr ähnlich · "
+         "`broadMatch` externer Begriff weiter gefasst · `narrowMatch` externer Begriff enger gefasst · `relatedMatch` verwandt.", ""]
     for s in data.get("mappingSchemes", []):
-        lines += ["", f"## {t['mapping']}: {s['title']}", "", s["citation"], ""]
+        L += [f"## {s['title']}", "", s["citation"], ""]
         if s.get("url"):
-            lines += [f"{t['source']}: {s['url']}", ""]
-        lines += [f"| {t['ext']} | {t['rel']} | {t['here']} |", "|---|---|---|"]
+            L += [f"Source / Quelle: {s['url']}", ""]
+        L += ["| External term | Relation | Term (EN) | Begriff (DE) | Facet | ID |", "|---|---|---|---|---|---|"]
         rows = [(m["label"], m["match"], c) for c in concepts for m in c.get("mappings", []) if m["scheme"] == s["id"]]
         for label, match, c in sorted(rows, key=lambda r: r[0].lower()):
-            lines.append(f"| {label} | {match} | {tr(c['label'])} (`{c['id']}`) |")
-
-    Path(dst).parent.mkdir(parents=True, exist_ok=True)
-    Path(dst).write_text("\n".join(lines) + "\n", encoding="utf-8")
+            L.append(f"| {esc(label)} | {match} | {c['label']['en']} | {c['label']['de']} | "
+                     f"{facets[c['facet']]['label']['en']} | `{c['id']}` |")
+        mapped = {c["id"] for _, _, c in rows}
+        L += ["", f"{len(mapped)} of {len(concepts)} terms are linked to this classification.", ""]
+    L += ["---", "_Generated from `vocabulary/floorball-goals.json` – please do not edit by hand._"]
+    Path(dst).write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"Docs written: {dst}")
 
 
 def main_all(src: str) -> None:
-    # Doku für jede deklarierte Sprache nach docs/ schreiben
     data = json.loads(Path(src).read_text(encoding="utf-8"))
     for l in data["languages"]:
-        main(src, f"docs/{doc_file(l['code'])}", l["code"])
+        build_terms(data, f"docs/{doc_file(l['code'])}", l["code"])
+    build_mapping(data, "docs/kihu-mapping.md")
 
 
 if __name__ == "__main__":
     if len(sys.argv) >= 3 and sys.argv[2] == "--all":
         main_all(sys.argv[1])
     else:
-        main(*sys.argv[1:4])
+        src, dst, lang = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else "en")
+        build_terms(json.loads(Path(src).read_text(encoding="utf-8")), dst, lang)

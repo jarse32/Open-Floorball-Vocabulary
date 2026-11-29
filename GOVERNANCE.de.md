@@ -1,0 +1,45 @@
+# Wie das Vokabular funktioniert und sich ändert
+
+🇬🇧 [English version](GOVERNANCE.md) · ← [Zurück zur README](README.de.md)
+
+Diese Seite ist für alle, die Tools auf dem Vokabular bauen oder Änderungen vorschlagen. Wer nur Begriffe nachschlagen will, ist in der [Begriffsübersicht](https://jarse32.github.io/Open-Floorball-Vocabulary/) besser aufgehoben.
+
+## Aufbau
+
+Das Vokabular steht in einer Datei, [`vocabulary/floorball-goals.json`](vocabulary/floorball-goals.json), geprüft gegen [`schema/vocabulary.schema.json`](schema/vocabulary.schema.json).
+
+- **Facetten** sind unabhängige Fragen an ein Tor (Entstehung, Schusstechnik, letzte Vorlage …). Jede ist eine Einfachauswahl, außer den Zusatzmerkmalen.
+- **Begriffe** (`concepts`) gehören zu einer Facette und können einen Oberbegriff haben (`broader`). Fein getaggte Daten lassen sich immer auf der höheren Ebene auswerten.
+- **Rohfelder** sind messbare Werte (`pass_count`, `shot_location`, `time_to_goal_s`, `players_involved`), aus denen Kategorien berechnet werden.
+- **Profile** (`basic`, `coach`, `analysis`) legen je Facette fest, ob ein Tool sie abfragt: `off`, `top` (nur oberste Ebene) oder `all`. `askWhen` macht eine Facette bedingt, z. B. wird die Standardsituation nur nach Entstehung = Nach Standard gefragt. `perspective: against` kennzeichnet Facetten nur für Gegentore.
+- **Sprachen** haben einen Status: `required` (Englisch, Deutsch), `reviewed` oder `draft`. Fehlt ein Text, zeigen Tools den englischen.
+- **Mappings** verknüpfen Begriffe mit anderen Systematiken, derzeit der KIHU-Toranalyse der WM 2016. Siehe [docs/kihu-mapping.md](docs/kihu-mapping.md).
+
+## Regeln für Änderungen
+
+Eine GitHub Action prüft diese Regeln bei jedem Pull Request.
+
+1. **IDs sind für immer.** Eine ID wie `fb:origin.transition` wird nie umbenannt, neu vergeben oder gelöscht.
+2. **Bezeichnungen dürfen sich ändern**, IDs nicht.
+3. **Bedeutungsänderung = neue ID.** Ändert sich, was ein Begriff meint, wird der alte `deprecated` und ein neuer angelegt. Eine Präzisierung der Definition ist erlaubt.
+4. **Löschen gibt es nicht.** Begriffe werden mit `status: deprecated`, `deprecatedIn` und ggf. `replacedBy` stillgelegt.
+5. **Verfeinern über Unterbegriffe**, damit alte Daten auf der höheren Ebene vergleichbar bleiben.
+6. **Rohdaten vor Kategorien.** Wo möglich, messbare Werte erfassen und Kategorien daraus berechnen.
+7. **Englisch und Deutsch sind Pflicht** für jede Bezeichnung und Definition. Weitere Sprachen sind optional und bleiben `draft`, bis Muttersprachler aus dem Floorball sie geprüft haben.
+8. **Pflichtfacetten sind in keinem Profil abgeschaltet.**
+
+## Versionierung
+
+[Semantic Versioning](https://semver.org/lang/de/): Patch für Bezeichnungen, Übersetzungen und Präzisierungen, Minor für neue Begriffe oder Facetten, Major für Deprecaten, Zusammenlegen oder Aufteilen. Solange die Version mit 0 beginnt, dürfen auch Minor-Versionen Begriffe deprecaten.
+
+Getaggte Daten speichern immer die `vocabulary_version`, nach der getaggt wurde. Tools sollten ein festes Release einbinden (z. B. `v0.1.0`) und nicht den aktuellen Stand von `main`.
+
+## „Nicht erfasst“ vs. „trifft nicht zu“
+
+Fehlt ein Feld, wurde es **nicht erfasst**. Trifft eine Facette nicht zu, wird ihr `none`-Begriff gesetzt (z. B. `fb:setpiece.none`), bei Zusatzmerkmalen eine leere Liste. Nur so lassen sich Statistiken über Versionen und Profile hinweg korrekt berechnen.
+
+## Das Vokabular in einem Tool nutzen
+
+Lade die Datei eines Releases beim Bauen deines Tools herunter und liefere sie mit aus, statt sie zur Laufzeit von GitHub oder einem CDN zu laden. So funktioniert dein Tool auch offline, und die IP-Adressen deiner Nutzer gehen nicht an Dritte.
+
+Ein getaggtes Tor sieht aus wie [`examples/beispiel-tor.json`](examples/beispiel-tor.json).

@@ -115,6 +115,13 @@ def check_consistency(data: dict) -> None:
                     warnings.append(f"{cid}: exactMatch to '{m['label']}' ({m['scheme']}) already used by {exact[key]}.")
                 exact[key] = cid
 
+    # Phasen: jede Facette muss einer deklarierten Phase zugeordnet sein
+    phases = {ph["id"] for ph in data.get("phases", [])}
+    if phases:
+        for fid, f in facets.items():
+            if f.get("phase") not in phases:
+                errors.append(f"Facet {fid}: phase '{f.get('phase')}' is not declared in phases.")
+
     # Sprachen: jede verwendete Sprache muss deklariert sein, Pflichtsprachen überall vorhanden
     langs = {l["code"]: l for l in data.get("languages", [])}
     for req in ("de", "en"):
@@ -127,6 +134,8 @@ def check_consistency(data: dict) -> None:
             yield f"facet {f['id']}", f["label"]
         for pr in data.get("profiles", []):
             yield f"profile {pr['id']}", pr["label"]
+        for ph in data.get("phases", []):
+            yield f"phase {ph['id']}", ph["label"]
         for c in data.get("concepts", []):
             yield c["id"], c["label"]
             yield c["id"], c["definition"]

@@ -2,6 +2,20 @@
 
 All changes to the vocabulary are documented here. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning according to [SemVer](https://semver.org/). Entries are in English; German labels and definitions are part of the vocabulary itself.
 
+## [0.1.1] – 2026-11-29
+
+### Added
+- Phases (`phases`, `facet.phase`) grouping the facets by how a goal comes about: game situation, how the attack started, the finish, goals against.
+
+### Changed
+- `fb:strength.even`: definition clarified – even strength counts field players only; whether a goal is empty is captured by the additional features. Consistent with the strength-state logic of 0.1.0.
+- Facet `zone` is no longer marked as derivable: it can only be calculated when shot coordinates are captured (analysis profile), otherwise it is tagged by hand.
+
+### Documentation
+- Interactive term browser on GitHub Pages (`site/`), with search, language switch and profile filter.
+- Shorter READMEs; structure, rules and versioning moved to `GOVERNANCE.md`.
+- Term lists as tables per facet; KIHU alignment moved to `docs/kihu-mapping.md`.
+
 ## [0.1.0] – 2026-11-28
 
 First public release.

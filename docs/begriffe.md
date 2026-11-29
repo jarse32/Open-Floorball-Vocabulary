@@ -1,4 +1,4 @@
-# Offenes Floorball-Vokabular – v0.1.2
+# Offenes Floorball-Vokabular – v0.1.3
 
 Bequemer zum Stöbern: die [interaktive Begriffsübersicht](https://jarse32.github.io/Open-Floorball-Vocabulary/?lang=de).
 
@@ -75,7 +75,7 @@ _**Pflicht**_
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ Umschaltangriff | Turnaround | Angriff direkt nach Ballgewinn, der ohne Umweg aufs Tor geht, häufig mit sofortigem Abschluss, ohne Überzahl in der Angriffssituation. | `fb:origin.transition.turnaround` |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ Konter mit Überzahl | Counter attack | Schneller Angriff nach Ballgewinn mit Überzahl in der Angriffssituation (1-0, 2-1, 3-2). | `fb:origin.transition.counter` |
 | **Nach Pressing** | Forecheck / high press | Tor nach Ballgewinn durch Pressing in der gegnerischen Hälfte. | `fb:origin.pressing` |
-| **Nach Standard** | Set piece | Tor unmittelbar aus einer Standardsituation; Details in Facette setpiece. | `fb:origin.set_piece` |
+| **Nach Standard** | Set piece | Tor unmittelbar aus einer Standardsituation; Details im Merkmal Standardsituation. | `fb:origin.set_piece` |
 | **Sonstige Entstehung** | Other origin | Keine der Kategorien passt. Bitte Kommentar ergänzen. | `fb:origin.other` |
 
 <a id="setpiece"></a>
@@ -114,7 +114,7 @@ _Nur gefragt, wenn Entstehung = Konter, Nach Pressing._
 <a id="turnover_action"></a>
 ### Art des Ballgewinns
 
-Aktion, mit der das torschießende Team den Ball gewonnen hat. Ergänzt die Facette turnover (Zone).
+Aktion, mit der das torschießende Team den Ball gewonnen hat. Ergänzt das Merkmal Ballgewinn-Zone.
 
 _Nur gefragt, wenn Entstehung = Konter, Nach Pressing._
 
@@ -155,7 +155,7 @@ _**Pflicht**_
 <a id="shot"></a>
 ### Schusstechnik
 
-Bewegung, mit der der Ball aufs Tor gebracht wird. Unabhängig von der Abschlusssituation (Facette finish): Eine Direktabnahme kann z. B. als Schlagschuss oder als Handgelenkschuss ausgeführt werden.
+Bewegung, mit der der Ball aufs Tor gebracht wird. Unabhängig von der Abschlusssituation (Merkmal Abschlusssituation): Eine Direktabnahme kann z. B. als Schlagschuss oder als Handgelenkschuss ausgeführt werden.
 
 _**Pflicht**_
 
@@ -230,7 +230,7 @@ _Mehrfachauswahl_
 | **Ins leere Tor** | Empty net | Das gegnerische Tor war beim Treffer leer, weil der Gegner seinen Torhüter herausgenommen hatte. Immer setzen, auch zusätzlich zu 5 gegen 6 oder bei Gleichzahl auf dem Feld. | `fb:tag.empty_net` |
 | **Eigenes Tor leer** | Own net empty | Das torschießende Team spielte beim Treffer ohne Torhüter. Immer setzen, auch zusätzlich zu 6 gegen 5 oder 6 gegen 4, oder wenn ein bestraftes Team trotz Strafe den Torhüter herausgenommen hat. | `fb:tag.own_net_empty` |
 | **Eigentor** | Own goal | Ball wurde von einem verteidigenden Spieler ins eigene Tor befördert. | `fb:tag.own_goal` |
-| **Querbewegung (East-West)** | East-west movement | Schütze bewegt sich vor oder während des Abschlusses quer zum Tor und zwingt den Torhüter zum Mitverschieben. Im Eishockey als „east-west movement“ einer der stärksten Faktoren für Tore. Ein Querpass durch den Slot wird über die Facette Letzte Vorlage erfasst.<br>_Auch: Seitwärtsbewegung_ | `fb:tag.lateral_movement` |
+| **Querbewegung (East-West)** | East-west movement | Schütze bewegt sich vor oder während des Abschlusses quer zum Tor und zwingt den Torhüter zum Mitverschieben. Im Eishockey als „east-west movement“ einer der stärksten Faktoren für Tore. Ein Querpass durch den Slot wird über das Merkmal Letzte Vorlage erfasst.<br>_Auch: Seitwärtsbewegung_ | `fb:tag.lateral_movement` |
 | **Abschluss aus dem Lauf** | Shot while rushing | Schütze schließt in hoher Laufgeschwindigkeit in Richtung Tor ab. | `fb:tag.rush` |
 | **Rückhand** | Backhand | Abschluss mit der Rückhandseite des Schlägers; mit jeder Schusstechnik kombinierbar. | `fb:tag.backhand` |
 
@@ -262,13 +262,13 @@ _Nur bei Gegentoren._
 <a id="profiles"></a>
 ## Tagging-Profile
 
-Welche Facetten ein Tool abfragt und wie tief.
+Welche Merkmale ein Tool abfragt und wie tief.
 
-- **Basis:** Nur die Pflichtfacetten auf oberster Ebene, dazu was sich automatisch ableiten lässt. Wenige Sekunden pro Tor – für Vereine und schnelle Statistik.
-- **Erweitert:** Alle Ebenen der Pflichtfacetten, dazu Standardsituation, Ballgewinn-Zone, Abschlusssituation, Abschlusszone, Zusatzmerkmale und Fehlerursache bei Gegentoren – für Training und Spielanalyse.
-- **Detail:** Alle Facetten auf allen Ebenen und alle Rohfelder – für Forschung und Scouting.
+- **Basis:** Nur die Pflichtmerkmale auf oberster Ebene, dazu was sich automatisch ableiten lässt. Wenige Sekunden pro Tor – für Vereine und schnelle Statistik.
+- **Erweitert:** Alle Ebenen der Pflichtmerkmale, dazu Standardsituation, Ballgewinn-Zone, Abschlusssituation, Abschlusszone, Zusatzmerkmale und Fehlerursache bei Gegentoren – für Training und Spielanalyse.
+- **Detail:** Alle Merkmale auf allen Ebenen und alle Rohfelder – für Forschung und Scouting.
 
-| Facette | Basis | Erweitert | Detail |
+| Merkmal | Basis | Erweitert | Detail |
 |---|---|---|---|
 | Spielstärke | oberste Ebene | alle Ebenen | alle Ebenen |
 | Spielkontext | alle Ebenen | alle Ebenen | alle Ebenen |
@@ -290,7 +290,7 @@ Welche Facetten ein Tool abfragt und wie tief.
 Messbare Werte, aus denen Kategorien berechnet werden.
 
 - **`pass_count`** – Pässe in der gegnerischen Hälfte: Anzahl der Pässe des angreifenden Teams in der gegnerischen Hälfte vor dem Tor. Grundlage für fb:origin.organised.direct und fb:origin.organised.set_offense.
-- **`shot_location`** – Abschlussposition: Koordinaten des Abschlusses in Metern: x = 0 an der eigenen Grundlinie bis 40 an der gegnerischen, y = 0 bis 20 von links nach rechts in Angriffsrichtung. Grundlage für die Facette zone.
+- **`shot_location`** – Abschlussposition: Koordinaten des Abschlusses in Metern: x = 0 an der eigenen Grundlinie bis 40 an der gegnerischen, y = 0 bis 20 von links nach rechts in Angriffsrichtung. Grundlage für das Merkmal Abschlusszone.
 - **`time_to_goal_s`** – Zeit vom Ballgewinn bis zum Tor: Sekunden zwischen Ballgewinn und Tor. KIHU nutzt die Schwellen 3, 6, 10 und 30 Sekunden.
 - **`players_involved`** – Beteiligte Spieler: Anzahl unterschiedlicher Spieler des torschießenden Teams mit Ballkontakt vom Ballgewinn bis zum Tor, inklusive Torschütze.
 

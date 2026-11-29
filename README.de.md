@@ -12,9 +12,9 @@ Alle Begriffe durchsuchen, die Sprache wechseln und sehen, was jedes Tagging-Pro
 
 ## Die Idee
 
-Jedes Team und jedes Tool zählt Tore anders, deshalb lassen sich Statistiken nicht vergleichen. Dieses Vokabular beschreibt jedes Tor über wenige, voneinander unabhängige Fragen, sortiert danach, wie ein Tor entsteht:
+Jedes Team und jedes Tool zählt Tore anders, deshalb lassen sich Statistiken nicht vergleichen. Dieses Vokabular beschreibt jedes Tor über wenige, voneinander unabhängige Merkmale, sortiert danach, wie ein Tor entsteht:
 
-| Phase | Fragen (Facetten) |
+| Phase | Merkmale |
 |---|---|
 | **Spielsituation** | Spielstärke · Spielkontext |
 | **Wie der Angriff begann** | Entstehung · Standardsituation · Ballgewinn-Zone · Art des Ballgewinns |
@@ -37,7 +37,7 @@ Spielstärke und Spielkontext kommen ohne Klick aus den Ligadaten. Alle Profile 
 
 Das Vokabular beginnt bewusst mit **Toren**. Weitere Bereiche sind denkbar – Spielsysteme, Defensivformationen, Strafen und mehr –, kommen aber Schritt für Schritt dazu, jeweils als eigenes Modul, sobald sich das Tor-Modul bewährt hat.
 
-**Als nächstes Modul geplant: alle Schüsse**, nicht nur Tore. Die meisten Facetten der Tore passen unverändert auf jeden Schuss, und erst mit allen Schüssen lassen sich Fragen wie *Aus welchen Situationen treffen wir am besten?* oder ein Expected-Goals-Modell beantworten. Ideen für weitere Module sammeln wir in den [Discussions](../../discussions).
+**Als nächstes Modul geplant: alle Schüsse**, nicht nur Tore. Die meisten Merkmale der Tore passen unverändert auf jeden Schuss, und erst mit allen Schüssen lassen sich Fragen wie *Aus welchen Situationen treffen wir am besten?* oder ein Expected-Goals-Modell beantworten. Ideen für weitere Module sammeln wir in den [Discussions](../../discussions).
 
 ## Mitmachen
 

@@ -23,8 +23,8 @@ T = {
         "required": "required", "multi": "multiple choice", "derivable": "derivable from league data",
         "asked": "Asked only if", "against": "Only for goals against.",
         "also": "Also", "note": "Note", "deprecated": "deprecated since", "replaced": "replaced by",
-        "profiles": "Tagging profiles", "profiles_intro": "Which facets a tool asks, and how deep.",
-        "facet": "Facet", "lv_off": "–", "lv_top": "top level", "lv_all": "all levels",
+        "profiles": "Tagging profiles", "profiles_intro": "Which attributes a tool asks, and how deep.",
+        "facet": "Attribute", "lv_off": "–", "lv_top": "top level", "lv_all": "all levels",
         "raw": "Raw fields", "raw_intro": "Measurable values from which categories are calculated.",
         "other": "Other languages",
         "draft": "⚠️ **Draft translation.** These labels have not been reviewed by native floorball experts yet. Definitions are shown in English. [Help improve them](../../../issues/new/choose).",
@@ -36,8 +36,8 @@ T = {
         "required": "Pflicht", "multi": "Mehrfachauswahl", "derivable": "aus Ligadaten ableitbar",
         "asked": "Nur gefragt, wenn", "against": "Nur bei Gegentoren.",
         "also": "Auch", "note": "Hinweis", "deprecated": "veraltet seit", "replaced": "ersetzt durch",
-        "profiles": "Tagging-Profile", "profiles_intro": "Welche Facetten ein Tool abfragt und wie tief.",
-        "facet": "Facette", "lv_off": "–", "lv_top": "oberste Ebene", "lv_all": "alle Ebenen",
+        "profiles": "Tagging-Profile", "profiles_intro": "Welche Merkmale ein Tool abfragt und wie tief.",
+        "facet": "Merkmal", "lv_off": "–", "lv_top": "oberste Ebene", "lv_all": "alle Ebenen",
         "raw": "Rohfelder", "raw_intro": "Messbare Werte, aus denen Kategorien berechnet werden.",
         "other": "Andere Sprachen", "draft": "",
     },
@@ -161,7 +161,7 @@ def build_mapping(data: dict, dst: str) -> None:
         L += [f"## {s['title']}", "", s["citation"], ""]
         if s.get("url"):
             L += [f"Source / Quelle: {s['url']}", ""]
-        L += ["| External term | Relation | Term (EN) | Begriff (DE) | Facet | ID |", "|---|---|---|---|---|---|"]
+        L += ["| External term | Relation | Term (EN) | Begriff (DE) | Attribute | ID |", "|---|---|---|---|---|---|"]
         rows = [(m["label"], m["match"], c) for c in concepts for m in c.get("mappings", []) if m["scheme"] == s["id"]]
         for label, match, c in sorted(rows, key=lambda r: r[0].lower()):
             L.append(f"| {esc(label)} | {match} | {c['label']['en']} | {c['label']['de']} | "

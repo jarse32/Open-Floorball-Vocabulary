@@ -27,7 +27,7 @@ If you can only provide one language, that's fine: open the pull request anyway 
 
 ## ID conventions
 
-- Pattern: `fb:<facet>.<term>[.<narrower>]`
+- Pattern: `fb:<attribute>.<term>[.<narrower>]` (attributes are called *facets* in the data model)
 - Lowercase letters, digits and underscores only, English words (e.g. `fb:finish.one_timer`)
 - Narrower terms extend the ID of the broader term (`fb:origin.transition` → `fb:origin.transition.counter`)
 - IDs are never reused, not even after deprecation

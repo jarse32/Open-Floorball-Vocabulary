@@ -12,9 +12,9 @@ Search all terms, switch languages and see which questions each tagging profile 
 
 ## The idea
 
-Every team and tool counts goals differently, so statistics can't be compared. This vocabulary describes each goal along a few independent questions, grouped by how a goal comes about:
+Every team and tool counts goals differently, so statistics can't be compared. This vocabulary describes each goal by a few independent attributes, grouped by how a goal comes about:
 
-| Phase | Questions (facets) |
+| Phase | Attributes |
 |---|---|
 | **Game situation** | Strength state · Game context |
 | **How the attack started** | Origin · Set piece · Turnover zone · Turnover action |
@@ -37,7 +37,7 @@ Strength state and game context come from league data without a click. All profi
 
 The vocabulary deliberately starts with **goals**. More areas are conceivable – tactical systems, defensive formations, penalties and more – but they will be added step by step, each as its own module, once the goal module has proven itself.
 
-**Next planned module: all shots**, not only goals. Most goal facets apply unchanged to every shot, and only with all shots can questions like *from which situations do we score best?* or an expected-goals model be answered. Ideas for further modules are collected in [Discussions](../../discussions).
+**Next planned module: all shots**, not only goals. Most goal attributes apply unchanged to every shot, and only with all shots can questions like *from which situations do we score best?* or an expected-goals model be answered. Ideas for further modules are collected in [Discussions](../../discussions).
 
 ## Get involved
 

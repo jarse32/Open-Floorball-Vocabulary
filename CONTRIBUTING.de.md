@@ -25,7 +25,7 @@ Die meisten Beiträge sind Vorschläge für neue oder geänderte Begriffe. Dafü
 
 ## Konventionen für IDs
 
-- Schema: `fb:<facette>.<begriff>[.<unterbegriff>]`
+- Schema: `fb:<merkmal>.<begriff>[.<unterbegriff>]` (Merkmale heißen im Datenmodell *facets*)
 - Nur Kleinbuchstaben, Ziffern und Unterstriche, englische Wörter (z. B. `fb:finish.one_timer`)
 - Unterbegriffe verlängern die ID des Oberbegriffs (`fb:origin.transition` → `fb:origin.transition.counter`)
 - IDs werden nie wiederverwendet, auch nicht nach dem Deprecaten

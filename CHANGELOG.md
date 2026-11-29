@@ -2,6 +2,12 @@
 
 All changes to the vocabulary are documented here. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning according to [SemVer](https://semver.org/). Entries are in English; German labels and definitions are part of the vocabulary itself.
 
+## [0.1.3] – 2026-11-29
+
+### Changed
+- User-facing wording: facets are now called **attributes** (*Merkmale*) in READMEs, term lists, the term browser and issue templates. The data model keeps `facets`.
+- Definitions no longer mention facet IDs in running text (e.g. "details in the facet setpiece" → "details in the attribute set piece").
+
 ## [0.1.2] – 2026-11-29
 
 ### Changed

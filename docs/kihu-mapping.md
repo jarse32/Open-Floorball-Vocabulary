@@ -10,7 +10,7 @@ Kauppi, J., Vänttinen, T., Häyrinen, M., Speldewinde, D., Kettunen, P., Liljel
 
 Source / Quelle: https://archive.floorball.sport/cloudfront/2018/11/2018_how_to_score_goals_in_floorball_KIHU_2.pdf
 
-| External term | Relation | Term (EN) | Begriff (DE) | Facet | ID |
+| External term | Relation | Term (EN) | Begriff (DE) | Attribute | ID |
 |---|---|---|---|---|---|
 | 5v5 (special situations overview) | exactMatch | 5 on 5 | 5 gegen 5 | Strength state | `fb:strength.even.5v5` |
 | Backhand | exactMatch | Backhand | Rückhand | Additional features | `fb:tag.backhand` |

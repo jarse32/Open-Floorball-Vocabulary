@@ -8,7 +8,7 @@ This page is for everyone who builds tools on the vocabulary or proposes changes
 
 The vocabulary lives in one file, [`vocabulary/floorball-goals.json`](vocabulary/floorball-goals.json), checked against [`schema/vocabulary.schema.json`](schema/vocabulary.schema.json).
 
-- **Facets** are independent questions about a goal (origin, shot technique, last pass …). Each is single-select, except the additional features.
+- **Facets** – shown to users as *attributes* – are independent questions about a goal (origin, shot technique, last pass …). Each is single-select, except the additional features.
 - **Terms** (`concepts`) belong to one facet and may have a broader term (`broader`). Data tagged at a detailed level can always be analysed at the broader level.
 - **Raw fields** are measurable values (`pass_count`, `shot_location`, `time_to_goal_s`, `players_involved`) from which categories are calculated.
 - **Profiles** (`basic`, `extended`, `detailed`) say per facet whether a tool asks it: `off`, `top` (top level only) or `all`. `askWhen` makes a facet conditional, e.g. the set piece is only asked after origin = set piece. `perspective: against` marks facets only for goals against.

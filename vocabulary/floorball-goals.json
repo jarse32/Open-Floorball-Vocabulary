@@ -1,14 +1,14 @@
 {
   "$schema": "../schema/vocabulary.schema.json",
   "namespace": "fb",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "title": {
     "de": "Offenes Floorball-Vokabular",
     "en": "Open Floorball Vocabulary"
   },
   "description": {
-    "de": "Kontrolliertes Vokabular zur Beschreibung von Toren im Floorball, gegliedert in Facetten.",
-    "en": "Controlled vocabulary for describing goals in floorball, organised in facets."
+    "de": "Kontrolliertes Vokabular zur Beschreibung von Toren im Floorball, gegliedert in Merkmale.",
+    "en": "Controlled vocabulary for describing goals in floorball, organised in attributes."
   },
   "languages": [
     {
@@ -93,8 +93,8 @@
         "cs": "Základní"
       },
       "definition": {
-        "de": "Nur die Pflichtfacetten auf oberster Ebene, dazu was sich automatisch ableiten lässt. Wenige Sekunden pro Tor – für Vereine und schnelle Statistik.",
-        "en": "Only the required facets at top level, plus what can be derived automatically. A few seconds per goal – for clubs and quick statistics."
+        "de": "Nur die Pflichtmerkmale auf oberster Ebene, dazu was sich automatisch ableiten lässt. Wenige Sekunden pro Tor – für Vereine und schnelle Statistik.",
+        "en": "Only the required attributes at top level, plus what can be derived automatically. A few seconds per goal – for clubs and quick statistics."
       },
       "rawFields": []
     },
@@ -108,8 +108,8 @@
         "cs": "Rozšířený"
       },
       "definition": {
-        "de": "Alle Ebenen der Pflichtfacetten, dazu Standardsituation, Ballgewinn-Zone, Abschlusssituation, Abschlusszone, Zusatzmerkmale und Fehlerursache bei Gegentoren – für Training und Spielanalyse.",
-        "en": "All levels of the required facets, plus set piece, turnover zone, finishing situation, shot zone, additional features and error cause for goals against – for coaching and match analysis."
+        "de": "Alle Ebenen der Pflichtmerkmale, dazu Standardsituation, Ballgewinn-Zone, Abschlusssituation, Abschlusszone, Zusatzmerkmale und Fehlerursache bei Gegentoren – für Training und Spielanalyse.",
+        "en": "All levels of the required attributes, plus set piece, turnover zone, finishing situation, shot zone, additional features and error cause for goals against – for coaching and match analysis."
       },
       "rawFields": [
         "pass_count"
@@ -125,8 +125,8 @@
         "cs": "Podrobný"
       },
       "definition": {
-        "de": "Alle Facetten auf allen Ebenen und alle Rohfelder – für Forschung und Scouting.",
-        "en": "All facets at all levels and all raw fields – for research and scouting."
+        "de": "Alle Merkmale auf allen Ebenen und alle Rohfelder – für Forschung und Scouting.",
+        "en": "All attributes at all levels and all raw fields – for research and scouting."
       },
       "rawFields": [
         "pass_count",
@@ -165,8 +165,8 @@
         "en": "Shot location"
       },
       "definition": {
-        "de": "Koordinaten des Abschlusses in Metern: x = 0 an der eigenen Grundlinie bis 40 an der gegnerischen, y = 0 bis 20 von links nach rechts in Angriffsrichtung. Grundlage für die Facette zone.",
-        "en": "Shot coordinates in metres: x = 0 at the own end line to 40 at the opponent's, y = 0 to 20 from left to right in the direction of attack. Basis for the facet zone."
+        "de": "Koordinaten des Abschlusses in Metern: x = 0 an der eigenen Grundlinie bis 40 an der gegnerischen, y = 0 bis 20 von links nach rechts in Angriffsrichtung. Grundlage für das Merkmal Abschlusszone.",
+        "en": "Shot coordinates in metres: x = 0 at the own end line to 40 at the opponent's, y = 0 to 20 from left to right in the direction of attack. Basis for the attribute shot zone."
       }
     },
     {
@@ -341,8 +341,8 @@
       "required": false,
       "derivable": false,
       "definition": {
-        "de": "Aktion, mit der das torschießende Team den Ball gewonnen hat. Ergänzt die Facette turnover (Zone).",
-        "en": "Action by which the scoring team won the ball. Complements the facet turnover (zone)."
+        "de": "Aktion, mit der das torschießende Team den Ball gewonnen hat. Ergänzt das Merkmal Ballgewinn-Zone.",
+        "en": "Action by which the scoring team won the ball. Complements the attribute turnover zone."
       },
       "profiles": {
         "basic": "off",
@@ -396,8 +396,8 @@
       "required": true,
       "derivable": false,
       "definition": {
-        "de": "Bewegung, mit der der Ball aufs Tor gebracht wird. Unabhängig von der Abschlusssituation (Facette finish): Eine Direktabnahme kann z. B. als Schlagschuss oder als Handgelenkschuss ausgeführt werden.",
-        "en": "Movement used to bring the ball towards the goal. Independent of the finishing situation (facet finish): a one-timer can, for example, be a slap shot or a wrist shot."
+        "de": "Bewegung, mit der der Ball aufs Tor gebracht wird. Unabhängig von der Abschlusssituation (Merkmal Abschlusssituation): Eine Direktabnahme kann z. B. als Schlagschuss oder als Handgelenkschuss ausgeführt werden.",
+        "en": "Movement used to bring the ball towards the goal. Independent of the finishing situation (attribute finishing situation): a one-timer can, for example, be a slap shot or a wrist shot."
       },
       "profiles": {
         "basic": "top",
@@ -1167,8 +1167,8 @@
         "cs": "Ze standardní situace"
       },
       "definition": {
-        "de": "Tor unmittelbar aus einer Standardsituation; Details in Facette setpiece.",
-        "en": "Goal directly from a set piece; details in the facet setpiece."
+        "de": "Tor unmittelbar aus einer Standardsituation; Details im Merkmal Standardsituation.",
+        "en": "Goal directly from a set piece; details in the attribute set piece."
       },
       "broader": null,
       "status": "active",
@@ -2737,8 +2737,8 @@
         "cs": "Boční pohyb (east-west)"
       },
       "definition": {
-        "de": "Schütze bewegt sich vor oder während des Abschlusses quer zum Tor und zwingt den Torhüter zum Mitverschieben. Im Eishockey als „east-west movement“ einer der stärksten Faktoren für Tore. Ein Querpass durch den Slot wird über die Facette Letzte Vorlage erfasst.",
-        "en": "The shooter moves across the goal before or while shooting, forcing the goalkeeper to shift. In ice hockey, east-west movement is one of the strongest factors for goals. A cross-slot pass is captured in the facet last pass."
+        "de": "Schütze bewegt sich vor oder während des Abschlusses quer zum Tor und zwingt den Torhüter zum Mitverschieben. Im Eishockey als „east-west movement“ einer der stärksten Faktoren für Tore. Ein Querpass durch den Slot wird über das Merkmal Letzte Vorlage erfasst.",
+        "en": "The shooter moves across the goal before or while shooting, forcing the goalkeeper to shift. In ice hockey, east-west movement is one of the strongest factors for goals. A cross-slot pass is captured in the attribute last pass."
       },
       "broader": null,
       "status": "active",

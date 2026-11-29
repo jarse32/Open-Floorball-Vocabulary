@@ -128,12 +128,12 @@ const UI = {
     search: "Search terms, e.g. drag shot or counter", all: "All terms",
     required: "required", multi: "multiple choice", derivable: "derived automatically",
     askedIf: "only if", against: "goals against only", top: "top level only",
-    summaryAll: (f, t) => `${f} facets · ${t} terms`,
+    summaryAll: (f, t) => `${f} attributes · ${t} terms`,
     summaryProfile: (f, t, d) => `${f} questions with ${t} possible answers` + (d ? ` · ${d} more filled in automatically` : ""),
     summarySearch: (n) => n === 1 ? "1 matching term" : `${n} matching terms`,
     none: "No matching terms.", broader: "Broader term", narrower: "Narrower terms",
     translations: "Translations", also: "Also known as", note: "Note", kihu: "KIHU goal analysis (WFC 2016)",
-    copy: "Copy ID", copied: "Copied", link: "Link", close: "Close", facet: "Facet",
+    copy: "Copy ID", copied: "Copied", link: "Link", close: "Close", facet: "Attribute",
     draftNotice: "Draft translation: these labels have not been reviewed by native floorball experts yet. Definitions are shown in English.",
     draftHelp: "Help improve them", draft: "Draft",
     license: "The vocabulary is released under CC0 1.0 and may be used by anyone without conditions.",
@@ -146,12 +146,12 @@ const UI = {
     search: "Begriffe suchen, z. B. Schlenzer oder Konter", all: "Alle Begriffe",
     required: "Pflicht", multi: "Mehrfachauswahl", derivable: "automatisch ableitbar",
     askedIf: "nur wenn", against: "nur Gegentore", top: "nur oberste Ebene",
-    summaryAll: (f, t) => `${f} Facetten · ${t} Begriffe`,
+    summaryAll: (f, t) => `${f} Merkmale · ${t} Begriffe`,
     summaryProfile: (f, t, d) => `${f} Fragen mit ${t} möglichen Antworten` + (d ? ` · ${d} weitere automatisch` : ""),
     summarySearch: (n) => n === 1 ? "1 passender Begriff" : `${n} passende Begriffe`,
     none: "Keine passenden Begriffe.", broader: "Oberbegriff", narrower: "Unterbegriffe",
     translations: "Übersetzungen", also: "Auch bekannt als", note: "Hinweis", kihu: "KIHU-Toranalyse (WM 2016)",
-    copy: "ID kopieren", copied: "Kopiert", link: "Link", close: "Schließen", facet: "Facette",
+    copy: "ID kopieren", copied: "Kopiert", link: "Link", close: "Schließen", facet: "Merkmal",
     draftNotice: "", draftHelp: "", draft: "Entwurf",
     license: "Das Vokabular steht unter CC0 1.0 und darf von allen ohne Bedingungen genutzt werden.",
     privacy: "Diese Seite setzt keine Cookies, lädt keine externen Inhalte und erhebt selbst keine Daten. Sie wird über GitHub Pages bereitgestellt; GitHub verarbeitet dabei technisch notwendige Daten wie IP-Adressen.",
@@ -267,7 +267,7 @@ function renderContent() {
 
       shownFacets++;
       shownTerms += pool.length;
-      // Abgeleitete Facetten zählen nicht als Frage
+      // Abgeleitete Merkmale zählen nicht als Frage
       if (f.derivable) derived++; else { asked++; askedTerms += pool.length; }
       hits += hit.size;
       cards += `<section class="card" id="facet-${f.id}"><h3>${esc(tr(f.label))}</h3><p class="fdef">${esc(tr(f.definition))}</p><div class="flags">${flags.join("")}</div>${tree(null)}</section>`;

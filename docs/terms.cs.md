@@ -1,4 +1,4 @@
-# Open Floorball Vocabulary – v0.1.2
+# Open Floorball Vocabulary – v0.1.3
 
 Easier to browse: the [interactive term browser](https://jarse32.github.io/Open-Floorball-Vocabulary/).
 
@@ -77,7 +77,7 @@ _**required**_
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ Rychlý obrat | Turnaround | Attack straight at goal directly after a turnover, often with an immediate shot, without numerical advantage in the attacking situation. | `fb:origin.transition.turnaround` |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ Protiútok v přečíslení | Counter attack | Quick attack after a turnover with numerical advantage in the attacking situation (1-0, 2-1, 3-2). | `fb:origin.transition.counter` |
 | **Po napadání** | Forecheck / high press | Goal after winning the ball through pressing in the opponent half. | `fb:origin.pressing` |
-| **Ze standardní situace** | Set piece | Goal directly from a set piece; details in the facet setpiece. | `fb:origin.set_piece` |
+| **Ze standardní situace** | Set piece | Goal directly from a set piece; details in the attribute set piece. | `fb:origin.set_piece` |
 | **Jiný vznik** | Other origin | None of the categories fits. Please add a comment. | `fb:origin.other` |
 
 <a id="setpiece"></a>
@@ -116,7 +116,7 @@ _Asked only if Vznik útoku = Protiútok, Po napadání._
 <a id="turnover_action"></a>
 ### Způsob zisku míčku
 
-Action by which the scoring team won the ball. Complements the facet turnover (zone).
+Action by which the scoring team won the ball. Complements the attribute turnover zone.
 
 _Asked only if Vznik útoku = Protiútok, Po napadání._
 
@@ -157,7 +157,7 @@ _**required**_
 <a id="shot"></a>
 ### Technika střely
 
-Movement used to bring the ball towards the goal. Independent of the finishing situation (facet finish): a one-timer can, for example, be a slap shot or a wrist shot.
+Movement used to bring the ball towards the goal. Independent of the finishing situation (attribute finishing situation): a one-timer can, for example, be a slap shot or a wrist shot.
 
 _**required**_
 
@@ -232,7 +232,7 @@ _multiple choice_
 | **Do prázdné branky** | Empty net | The opponent's goal was empty when the goal was scored because the opponent had pulled its goalkeeper. Always set, also in addition to 5 on 6 or at even strength on court. | `fb:tag.empty_net` |
 | **Vlastní branka prázdná** | Own net empty | The scoring team played without a goalkeeper when scoring. Always set, also in addition to 6 on 5 or 6 on 4, or when a penalised team has pulled its goalkeeper despite the penalty. | `fb:tag.own_net_empty` |
 | **Vlastní gól** | Own goal | The ball was put into their own goal by a defending player. | `fb:tag.own_goal` |
-| **Boční pohyb (east-west)** | East-west movement | The shooter moves across the goal before or while shooting, forcing the goalkeeper to shift. In ice hockey, east-west movement is one of the strongest factors for goals. A cross-slot pass is captured in the facet last pass.<br>_Also: Lateral movement_ | `fb:tag.lateral_movement` |
+| **Boční pohyb (east-west)** | East-west movement | The shooter moves across the goal before or while shooting, forcing the goalkeeper to shift. In ice hockey, east-west movement is one of the strongest factors for goals. A cross-slot pass is captured in the attribute last pass.<br>_Also: Lateral movement_ | `fb:tag.lateral_movement` |
 | **Střela z rychlosti** | Shot while rushing | The shooter finishes at high running speed towards the goal. | `fb:tag.rush` |
 | **Bekhend** | Backhand | Shot with the backhand side of the blade; combinable with any shot technique. | `fb:tag.backhand` |
 
@@ -264,13 +264,13 @@ _Only for goals against._
 <a id="profiles"></a>
 ## Tagging profiles
 
-Which facets a tool asks, and how deep.
+Which attributes a tool asks, and how deep.
 
-- **Základní:** Only the required facets at top level, plus what can be derived automatically. A few seconds per goal – for clubs and quick statistics.
-- **Rozšířený:** All levels of the required facets, plus set piece, turnover zone, finishing situation, shot zone, additional features and error cause for goals against – for coaching and match analysis.
-- **Podrobný:** All facets at all levels and all raw fields – for research and scouting.
+- **Základní:** Only the required attributes at top level, plus what can be derived automatically. A few seconds per goal – for clubs and quick statistics.
+- **Rozšířený:** All levels of the required attributes, plus set piece, turnover zone, finishing situation, shot zone, additional features and error cause for goals against – for coaching and match analysis.
+- **Podrobný:** All attributes at all levels and all raw fields – for research and scouting.
 
-| Facet | Základní | Rozšířený | Podrobný |
+| Attribute | Základní | Rozšířený | Podrobný |
 |---|---|---|---|
 | Početní stav | top level | all levels | all levels |
 | Kontext zápasu | all levels | all levels | all levels |
@@ -292,7 +292,7 @@ Which facets a tool asks, and how deep.
 Measurable values from which categories are calculated.
 
 - **`pass_count`** – Passes in opponent half: Number of passes by the attacking team in the opponent half before the goal. Basis for fb:origin.organised.direct and fb:origin.organised.set_offense.
-- **`shot_location`** – Shot location: Shot coordinates in metres: x = 0 at the own end line to 40 at the opponent's, y = 0 to 20 from left to right in the direction of attack. Basis for the facet zone.
+- **`shot_location`** – Shot location: Shot coordinates in metres: x = 0 at the own end line to 40 at the opponent's, y = 0 to 20 from left to right in the direction of attack. Basis for the attribute shot zone.
 - **`time_to_goal_s`** – Time from turnover to goal: Seconds between winning the ball and the goal. KIHU uses the thresholds 3, 6, 10 and 30 seconds.
 - **`players_involved`** – Players involved: Number of distinct players of the scoring team touching the ball from the turnover to the goal, including the scorer.
 

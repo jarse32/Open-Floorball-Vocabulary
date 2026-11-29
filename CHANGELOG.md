@@ -1,0 +1,24 @@
+# Changelog
+
+All changes to the vocabulary are documented here. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning according to [SemVer](https://semver.org/). Entries are in English; German labels and definitions are part of the vocabulary itself.
+
+## [0.1.0] – 2026-11-28
+
+First public release.
+
+### Content
+- 13 facets: strength state, origin, set piece, turnover zone, turnover action, shot technique, finishing situation, last pass, shot zone, defensive pressure, additional features, game context, error cause.
+- 110 terms, each with label and definition in German and English.
+- Draft labels in Swedish, Finnish and Czech (status `draft`, not yet reviewed); definitions fall back to English. Languages and their status are declared in `languages`.
+- Raw fields `pass_count`, `shot_location`, `time_to_goal_s`, `players_involved`.
+- Alignment with the KIHU goal classification of the 2016 World Floorball Championships (Kauppi et al., 2018) via `mappings` with SKOS relations.
+
+- Three tagging profiles (`basic`, `coach`, `analysis`) defining per facet whether it is asked (`off`, `top`, `all`), plus `askWhen` conditions and `perspective` for facets that only apply to goals against.
+
+### Design decisions
+- **Strength state by count, not by cause.** Power play means more field players on court than the opponent, whether through an opponent penalty or a pulled goalkeeper. 6 on 5 and 6 on 4 are special cases of power play, 5 on 6 (empty net) a special case of short-handed play. Whether a goal was empty is captured separately by the additional features `empty_net` and `own_net_empty`, because it is independent of the field-player count (e.g. a penalised team that pulls its goalkeeper plays 5 on 5 with an empty net).
+- **Shot technique and finishing situation are separate.** The technique (slap shot, drag shot, wrist shot) describes the movement, the situation (one-timer, rebound, deflection, zorro …) the context. A one-timer can be a slap shot or a wrist shot. Backhand is a combinable additional feature.
+- **Drag shot by ball path:** drag shot from a curved run (equivalent to the sweeper, including a drag shot from a standing position) and drag shot from a straight run. The curve refers to the ball being carried on the blade, not to the run before receiving the pass.
+- **East-west movement** as an additional feature, distinct from the cross-slot pass in the facet last pass.
+- **Counter attacks by an objective criterion:** `counter` (with numerical advantage) and `turnaround` (without) under `transition`, as in KIHU.
+- **Organised attack** as the broader term for direct attack (≤ 2 passes) and set offense (> 2 passes); the threshold can be calculated from the raw field `pass_count`.

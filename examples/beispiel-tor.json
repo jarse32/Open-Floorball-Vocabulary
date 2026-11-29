@@ -1,0 +1,29 @@
+{
+  "_hinweis": "Beispiel für ein getaggtes Tor. Spiel-ID und Zeiten sind erfunden, keine Spielernamen.",
+  "vocabulary_version": "0.1.0",
+  "game_ref": { "source": "saisonmanager", "game_id": 0 },
+  "goal_index": 7,
+  "video": { "provider": "youtube", "video_id": "VIDEO_ID", "start_s": 1834.5, "end_s": 1846.0 },
+  "raw": {
+    "pass_count": 1,
+    "time_to_goal_s": 4.2,
+    "players_involved": 2,
+    "shot_location": { "x": 34.5, "y": 11.0 }
+  },
+  "tags": {
+    "strength": "fb:strength.pp.5v4",
+    "origin": "fb:origin.transition.counter",
+    "setpiece": "fb:setpiece.none",
+    "turnover": "fb:turnover.middle",
+    "turnover_action": "fb:turnover_action.interception",
+    "shot": "fb:shot.slap",
+    "finish": "fb:finish.one_timer",
+    "pass": "fb:pass.royal_road",
+    "zone": "fb:zone.slot",
+    "pressure": "fb:pressure.low",
+    "tag": ["fb:tag.screen"]
+  },
+  "derived": ["strength", "zone"],
+  "comment": "Schneller Seitenwechsel nach Ballgewinn an der Mittellinie.",
+  "tagged_at": "2026-11-28T21:00:00Z"
+}

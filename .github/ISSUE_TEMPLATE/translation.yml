@@ -1,0 +1,47 @@
+name: Translation / Översättning / Käännös / Překlad
+description: Correct or add translations · Übersetzungen korrigieren oder ergänzen
+title: "[Translation] "
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping! 🏑 Swedish, Finnish and Czech are draft translations that need review by people who play, coach or referee floorball in that language.
+        Tack! · Kiitos! · Děkujeme!
+        Term lists: [Svenska](../blob/main/docs/terms.sv.md) · [Suomi](../blob/main/docs/terms.fi.md) · [Čeština](../blob/main/docs/terms.cs.md)
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - Svenska (sv)
+        - Suomi (fi)
+        - Čeština (cs)
+        - English (en)
+        - Deutsch (de)
+        - New language
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of contribution?
+      options:
+        - Corrections to some terms
+        - Full review of all labels (please say if they can be marked as reviewed)
+        - Translated definitions
+        - Add a new language
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: Changes
+      description: One line per term, e.g. `fb:shot.drag – Vetolaukaus → …, reason`. Use the IDs from the term list.
+    validations:
+      required: true
+  - type: input
+    id: background
+    attributes:
+      label: Your floorball background (optional)
+      description: e.g. coach, player, referee, club or federation. Helps us judge terminology.

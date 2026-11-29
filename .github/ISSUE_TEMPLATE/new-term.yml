@@ -1,0 +1,63 @@
+name: New term / Neuer Begriff
+description: Propose a new term for the vocabulary · Neuen Begriff vorschlagen
+title: "[New term] "
+labels: ["proposal", "new-term"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your proposal! 🏑 You can write in English or German. The clearer the distinction from existing terms, the faster we can add it.
+        Danke für deinen Vorschlag! Du kannst auf Englisch oder Deutsch schreiben.
+        All terms / Alle Begriffe: [docs/terms.md](../blob/main/docs/terms.md) · [docs/begriffe.md](../blob/main/docs/begriffe.md)
+  - type: dropdown
+    id: facet
+    attributes:
+      label: Facet / Facette
+      options:
+        - Strength state / Spielstärke
+        - Origin / Entstehung
+        - Set piece / Standardsituation
+        - Turnover zone / Ballgewinn-Zone
+        - Turnover action / Art des Ballgewinns
+        - Shot technique / Schusstechnik
+        - Finishing situation / Abschlusssituation
+        - Last pass / Letzte Vorlage
+        - Shot zone / Abschlusszone
+        - Defensive pressure / Defensivdruck
+        - Additional features / Zusatzmerkmale
+        - Game context / Spielkontext
+        - Error cause / Fehlerursache
+        - New facet or not sure / Neue Facette oder unklar
+    validations:
+      required: true
+  - type: input
+    id: label
+    attributes:
+      label: Label (English / German) · Bezeichnung (Englisch / Deutsch)
+      placeholder: "Goalie throw / Torhüterabwurf"
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: Definition
+      description: When does the term apply? Write it so that two people would tag the same scene the same way. · Wann trifft der Begriff zu?
+    validations:
+      required: true
+  - type: textarea
+    id: distinction
+    attributes:
+      label: Distinction / Abgrenzung
+      description: How does it differ from similar existing terms? Is it a narrower term of an existing one? · Wie unterscheidet er sich von ähnlichen Begriffen?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example / Beispiel
+      description: Link to a public video with timestamp. No personal data beyond what is public in the video anyway. · Link zu einem öffentlichen Video mit Zeitstempel.
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Why do we need it? / Wozu brauchen wir das?
+      description: Which question does analysing this term answer? · Welche Frage beantwortet die Auswertung?

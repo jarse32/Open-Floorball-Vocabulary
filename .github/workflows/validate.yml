@@ -1,0 +1,42 @@
+name: Validate vocabulary
+
+on:
+  pull_request:
+    paths:
+      - "vocabulary/**"
+      - "schema/**"
+      - "scripts/**"
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install jsonschema
+
+      # Vorherige Version holen: bei PRs der Zielbranch, bei Pushes der vorige Commit
+      - name: Get previous version
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="origin/${{ github.base_ref }}"
+          else
+            BASE="${{ github.event.before }}"
+          fi
+          git show "$BASE:vocabulary/floorball-goals.json" > /tmp/previous.json 2>/dev/null || : > /tmp/previous.json
+
+      - name: Validate
+        run: python scripts/validate.py vocabulary/floorball-goals.json --previous /tmp/previous.json
+
+      - name: Build docs and check they are up to date
+        run: |
+          python scripts/build_docs.py vocabulary/floorball-goals.json --all
+          git diff --exit-code docs/ || (echo "::error::Docs are outdated. Run 'python scripts/build_docs.py vocabulary/floorball-goals.json --all' and commit the result." && exit 1)

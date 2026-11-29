@@ -1,0 +1,43 @@
+name: Change, merge or split a term / Begriff ändern
+description: Propose a change to an existing term · Änderung an einem bestehenden Begriff vorschlagen
+title: "[Change] "
+labels: ["proposal", "change"]
+body:
+  - type: input
+    id: id
+    attributes:
+      label: Affected ID(s) / Betroffene ID(s)
+      placeholder: "fb:origin.organised.direct"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of change / Art der Änderung
+      options:
+        - Improve label or translation / Bezeichnung oder Übersetzung verbessern
+        - Clarify definition (meaning unchanged) / Definition präzisieren
+        - Change meaning (requires new ID) / Bedeutung ändern (neue ID)
+        - Split into narrower terms / In Unterbegriffe aufteilen
+        - Merge with another term / Mit anderem Begriff zusammenlegen
+        - Deprecate / Als veraltet markieren
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal / Vorschlag
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason / Begründung
+      description: What is problematic about the current term? Were there scenes that couldn't be tagged clearly? · Was ist am aktuellen Begriff problematisch?
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Impact on existing data / Auswirkung auf bestehende Daten
+      description: Can already tagged goals be transferred automatically, or do they need re-tagging? · Lassen sich getaggte Tore automatisch übertragen?

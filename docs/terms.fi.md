@@ -1,4 +1,4 @@
-# Open Floorball Vocabulary – v0.1.3
+# Open Floorball Vocabulary – v0.2.0
 
 Easier to browse: the [interactive term browser](https://jarse32.github.io/Open-Floorball-Vocabulary/).
 
@@ -183,8 +183,11 @@ Situation in which the goal is finished: from possession, directly from a pass, 
 | **Pallonhallinnasta** | From possession | Shot after receiving the ball or out of a dribble. | `fb:finish.controlled` |
 | **Suoraan syötöstä** | One-timer | The ball is converted directly from the pass without receiving it. | `fb:finish.one_timer` |
 | **Ilmasta** | Volley | The ball is converted out of the air. | `fb:finish.volley` |
-| **Irtopallo** | Rebound | Conversion of a rebound after a goalkeeper save or off the post. | `fb:finish.rebound` |
-| **Ohjaus** | Deflection / tip-in | An attacker deliberately redirects a shot or pass. | `fb:finish.deflection` |
+| **Irtopallo** | Rebound | Conversion of a ball that has rebounded and become loose, whether off the goalkeeper, the post or a field player. | `fb:finish.rebound` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ Torjunnan jälkeen | After a save | The ball rebounds off the goalkeeper after a save and is converted. | `fb:finish.rebound.goalie` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ Tolpasta tai ylärimasta | Off the post or crossbar | The ball rebounds off the post or crossbar and is converted. | `fb:finish.rebound.post` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ Blokin jälkeen | After a block | The ball rebounds off a field player, usually after a blocked shot, and is converted. | `fb:finish.rebound.block` |
+| **Ohjaus** | Deflection / tip-in | An attacker deliberately redirects a shot or pass. A ball that first becomes loose and is then converted is a rebound. | `fb:finish.deflection` |
 | **Maalivahdin harhautus** | Deke | The goalkeeper is beaten with a feint and the ball is pushed into the goal. | `fb:finish.deke` |
 | **Maalin ympäri** | Wraparound | The attacker goes around the goal and finishes from the side. | `fb:finish.wraparound` |
 | **Zorro** | Airhook / Zorro | The ball is lifted on the blade from behind the goal and placed over the crossbar. | `fb:finish.zorro` |
@@ -225,7 +228,7 @@ _multiple choice_
 | Term | English | Definition | ID |
 |---|---|---|---|
 | **Maskaus** | Screen | Players blocked the goalkeeper's view of the ball. | `fb:tag.screen` |
-| **Puolustajan ohjaama** | Defender deflection | The ball was deflected unstoppably by a defending player. | `fb:tag.defender_deflection` |
+| **Puolustajan ohjaama** | Defender deflection | The ball was deflected directly and unstoppably into the goal by a defending player. If it rebounds and is converted afterwards, it is a rebound after a block. | `fb:tag.defender_deflection` |
 | **Vastustajan vaihtovirhe** | Bad change (opponent) | The goal happens during or because of a faulty line change by the opponent. | `fb:tag.bad_change` |
 | **Läpiajo** | Breakaway | The attacker runs alone towards the goalkeeper. | `fb:tag.breakaway` |
 | **Maalivahti pois paikaltaan** | Goalie out of position | The goalkeeper was not in basic position (e.g. after a save, after leaving the crease). | `fb:tag.goalie_out` |

@@ -1,4 +1,4 @@
-# Offenes Floorball-Vokabular – v0.1.3
+# Offenes Floorball-Vokabular – v0.2.0
 
 Bequemer zum Stöbern: die [interaktive Begriffsübersicht](https://jarse32.github.io/Open-Floorball-Vocabulary/?lang=de).
 
@@ -181,8 +181,11 @@ In welcher Situation der Abschluss erfolgt: aus der Ballführung, direkt aus dem
 | **Aus der Ballführung** | From possession | Abschluss nach Ballannahme oder aus dem Dribbling. | `fb:finish.controlled` |
 | **Direktabnahme** | One-timer | Ball wird ohne Annahme direkt aus dem Pass verwertet. | `fb:finish.one_timer` |
 | **Volley** | Volley | Ball wird aus der Luft verwertet. | `fb:finish.volley` |
-| **Nachschuss** | Rebound | Verwertung eines Abprallers nach Torhüterparade oder Pfosten. | `fb:finish.rebound` |
-| **Ablenkung** | Deflection / tip-in | Angreifer lenkt einen Schuss oder Pass gezielt ab. | `fb:finish.deflection` |
+| **Nachschuss** | Rebound | Verwertung eines abgeprallten und dadurch freien Balls, egal ob er vom Torhüter, vom Pfosten oder von einem Feldspieler abgeprallt ist. | `fb:finish.rebound` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ Nach Torhüterparade | After a save | Der Ball prallt nach einer Parade vom Torhüter ab und wird verwertet. | `fb:finish.rebound.goalie` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ Nach Pfosten oder Latte | Off the post or crossbar | Der Ball prallt vom Pfosten oder von der Latte ab und wird verwertet. | `fb:finish.rebound.post` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ Nach Block | After a block | Der Ball prallt von einem Feldspieler ab, meist nach einem geblockten Schuss, und wird verwertet. | `fb:finish.rebound.block` |
+| **Ablenkung** | Deflection / tip-in | Angreifer lenkt einen Schuss oder Pass gezielt ab. Ein Ball, der erst frei wird und dann verwertet wird, ist ein Nachschuss. | `fb:finish.deflection` |
 | **Ausspielen** | Deke | Torhüter wird mit Finte ausgespielt, Ball wird ins Tor geschoben. | `fb:finish.deke` |
 | **Ums Tor** | Wraparound | Angreifer umläuft das Tor und schließt von der Seite ab. | `fb:finish.wraparound` |
 | **Zorro** | Airhook / Zorro | Ball wird auf der Kelle von hinter dem Tor über die Latte eingelegt. | `fb:finish.zorro` |
@@ -223,7 +226,7 @@ _Mehrfachauswahl_
 | Begriff | English | Definition | ID |
 |---|---|---|---|
 | **Sichtbehinderung** | Screen | Torhüter hatte durch Spieler keine freie Sicht auf den Ball. | `fb:tag.screen` |
-| **Abgefälscht durch Verteidiger** | Defender deflection | Ball wurde von einem verteidigenden Spieler unhaltbar abgefälscht. | `fb:tag.defender_deflection` |
+| **Abgefälscht durch Verteidiger** | Defender deflection | Ball wurde von einem verteidigenden Spieler direkt und unhaltbar ins Tor abgefälscht. Prallt der Ball dagegen ab und wird erst danach verwertet, ist es ein Nachschuss nach Block. | `fb:tag.defender_deflection` |
 | **Wechselfehler Gegner** | Bad change (opponent) | Tor entsteht, während oder weil der Gegner fehlerhaft wechselt. | `fb:tag.bad_change` |
 | **Durchbruch** | Breakaway | Angreifer läuft allein auf den Torhüter zu. | `fb:tag.breakaway` |
 | **Torhüter außer Position** | Goalie out of position | Torhüter war nicht in Grundposition (z. B. nach Parade, Ausflug). | `fb:tag.goalie_out` |

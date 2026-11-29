@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/vocabulary.schema.json",
   "namespace": "fb",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "title": {
     "de": "Offenes Floorball-Vokabular",
     "en": "Open Floorball Vocabulary"
@@ -2204,8 +2204,8 @@
         "cs": "Dorážka"
       },
       "definition": {
-        "de": "Verwertung eines Abprallers nach Torhüterparade oder Pfosten.",
-        "en": "Conversion of a rebound after a goalkeeper save or off the post."
+        "de": "Verwertung eines abgeprallten und dadurch freien Balls, egal ob er vom Torhüter, vom Pfosten oder von einem Feldspieler abgeprallt ist.",
+        "en": "Conversion of a ball that has rebounded and become loose, whether off the goalkeeper, the post or a field player."
       },
       "broader": null,
       "status": "active",
@@ -2220,6 +2220,63 @@
       ]
     },
     {
+      "id": "fb:finish.rebound.goalie",
+      "facet": "finish",
+      "label": {
+        "de": "Nach Torhüterparade",
+        "en": "After a save",
+        "sv": "Retur efter räddning",
+        "fi": "Torjunnan jälkeen",
+        "cs": "Po zákroku brankáře"
+      },
+      "definition": {
+        "de": "Der Ball prallt nach einer Parade vom Torhüter ab und wird verwertet.",
+        "en": "The ball rebounds off the goalkeeper after a save and is converted."
+      },
+      "broader": "fb:finish.rebound",
+      "status": "active",
+      "since": "0.2.0",
+      "replacedBy": null
+    },
+    {
+      "id": "fb:finish.rebound.post",
+      "facet": "finish",
+      "label": {
+        "de": "Nach Pfosten oder Latte",
+        "en": "Off the post or crossbar",
+        "sv": "Retur från stolpe eller ribba",
+        "fi": "Tolpasta tai ylärimasta",
+        "cs": "Od tyče nebo břevna"
+      },
+      "definition": {
+        "de": "Der Ball prallt vom Pfosten oder von der Latte ab und wird verwertet.",
+        "en": "The ball rebounds off the post or crossbar and is converted."
+      },
+      "broader": "fb:finish.rebound",
+      "status": "active",
+      "since": "0.2.0",
+      "replacedBy": null
+    },
+    {
+      "id": "fb:finish.rebound.block",
+      "facet": "finish",
+      "label": {
+        "de": "Nach Block",
+        "en": "After a block",
+        "sv": "Retur efter blockering",
+        "fi": "Blokin jälkeen",
+        "cs": "Po zblokování"
+      },
+      "definition": {
+        "de": "Der Ball prallt von einem Feldspieler ab, meist nach einem geblockten Schuss, und wird verwertet.",
+        "en": "The ball rebounds off a field player, usually after a blocked shot, and is converted."
+      },
+      "broader": "fb:finish.rebound",
+      "status": "active",
+      "since": "0.2.0",
+      "replacedBy": null
+    },
+    {
       "id": "fb:finish.deflection",
       "facet": "finish",
       "label": {
@@ -2230,8 +2287,8 @@
         "cs": "Tečování"
       },
       "definition": {
-        "de": "Angreifer lenkt einen Schuss oder Pass gezielt ab.",
-        "en": "An attacker deliberately redirects a shot or pass."
+        "de": "Angreifer lenkt einen Schuss oder Pass gezielt ab. Ein Ball, der erst frei wird und dann verwertet wird, ist ein Nachschuss.",
+        "en": "An attacker deliberately redirects a shot or pass. A ball that first becomes loose and is then converted is a rebound."
       },
       "broader": null,
       "status": "active",
@@ -2590,8 +2647,8 @@
         "cs": "Tečováno obráncem"
       },
       "definition": {
-        "de": "Ball wurde von einem verteidigenden Spieler unhaltbar abgefälscht.",
-        "en": "The ball was deflected unstoppably by a defending player."
+        "de": "Ball wurde von einem verteidigenden Spieler direkt und unhaltbar ins Tor abgefälscht. Prallt der Ball dagegen ab und wird erst danach verwertet, ist es ein Nachschuss nach Block.",
+        "en": "The ball was deflected directly and unstoppably into the goal by a defending player. If it rebounds and is converted afterwards, it is a rebound after a block."
       },
       "broader": null,
       "status": "active",

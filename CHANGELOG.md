@@ -2,6 +2,15 @@
 
 All changes to the vocabulary are documented here. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning according to [SemVer](https://semver.org/). Entries are in English; German labels and definitions are part of the vocabulary itself.
 
+## [0.2.0] – 2026-11-30
+
+### Added
+- Rebounds by origin, as narrower terms of `fb:finish.rebound`: **after a save** (`.goalie`), **off the post or crossbar** (`.post`) and **after a block** (`.block`, ball rebounds off a field player). Swedish, Finnish and Czech labels as drafts.
+
+### Changed
+- `fb:finish.rebound` now covers every ball that rebounds and becomes loose, including off field players (previously goalkeeper and post only). The meaning was widened, not changed: everything tagged as a rebound before is still a rebound, so the ID stays.
+- Clearer distinction in the definitions of `fb:finish.deflection` (deliberate redirection by an attacker) and `fb:tag.defender_deflection` (ball goes in directly) from rebounds.
+
 ## [0.1.3] – 2026-11-29
 
 ### Changed

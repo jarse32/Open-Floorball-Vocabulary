@@ -72,7 +72,7 @@ Source / Quelle: https://archive.floorball.sport/cloudfront/2018/11/2018_how_to_
 | Without goalkeeper | broadMatch | 5 on 6 (empty net) | 5 gegen 6 (leeres Tor) | Strength state | `fb:strength.sh.5v6` |
 | Zorro / oldtimer from behind goal | exactMatch | Airhook / Zorro | Zorro | Finishing situation | `fb:finish.zorro` |
 
-57 of 110 terms are linked to this classification.
+57 of 113 terms are linked to this classification.
 
 ---
 _Generated from `vocabulary/floorball-goals.json` – please do not edit by hand._

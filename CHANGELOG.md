@@ -2,6 +2,13 @@
 
 All changes to the vocabulary are documented here. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning according to [SemVer](https://semver.org/). Entries are in English; German labels and definitions are part of the vocabulary itself.
 
+## [Unreleased]
+
+### Documentation
+- Scope section in the READMEs: the vocabulary starts with goals; all shots are the next planned module.
+- Modules in `GOVERNANCE.md`: one file per area, when a new module starts, IDs unique across modules.
+- The validator checks that facet and term IDs are unique across all files in `vocabulary/`.
+
 ## [0.1.1] – 2026-11-29
 
 ### Added

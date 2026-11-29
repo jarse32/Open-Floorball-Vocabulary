@@ -15,6 +15,19 @@ The vocabulary lives in one file, [`vocabulary/floorball-goals.json`](vocabulary
 - **Languages** declare each language's status: `required` (English, German), `reviewed` or `draft`. Tools fall back to English where a text is missing.
 - **Mappings** link terms to other classifications, currently the KIHU goal analysis of the 2016 World Championships. See [docs/kihu-mapping.md](docs/kihu-mapping.md).
 
+## Modules
+
+The vocabulary grows in **modules**, one file per area in `vocabulary/`, each with its own version. Today there is one: `floorball-goals.json`. The next planned module covers all shots.
+
+A new module starts only when
+
+1. there is a **real use case**: at least one tool or analysis that needs it, and
+2. at least one person **maintains** it, reviews proposals and keeps definitions consistent.
+
+Ideas that don't meet both yet are collected in Discussions, not in the repository.
+
+Modules share one namespace (`fb:`). **Facet and term IDs are unique across all modules**; the validator checks this. A module may reuse facets and terms of another module by referring to their IDs instead of copying them, so that, for example, a shot and a goal are described with the same terms.
+
 ## Rules for changes
 
 A GitHub Action checks these rules on every pull request.
@@ -27,6 +40,7 @@ A GitHub Action checks these rules on every pull request.
 6. **Raw data before categories.** Where possible, capture measurable values and calculate categories from them.
 7. **English and German are required** for every label and definition. Other languages are optional and stay `draft` until reviewed by native floorball experts.
 8. **Required facets are never off** in any profile.
+9. **IDs are unique across all modules.**
 
 ## Versioning
 

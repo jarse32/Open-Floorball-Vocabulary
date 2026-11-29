@@ -15,6 +15,19 @@ Das Vokabular steht in einer Datei, [`vocabulary/floorball-goals.json`](vocabula
 - **Sprachen** haben einen Status: `required` (Englisch, Deutsch), `reviewed` oder `draft`. Fehlt ein Text, zeigen Tools den englischen.
 - **Mappings** verknüpfen Begriffe mit anderen Systematiken, derzeit der KIHU-Toranalyse der WM 2016. Siehe [docs/kihu-mapping.md](docs/kihu-mapping.md).
 
+## Module
+
+Das Vokabular wächst in **Modulen**, eine Datei pro Bereich in `vocabulary/`, jede mit eigener Version. Heute gibt es eines: `floorball-goals.json`. Als nächstes Modul sind alle Schüsse geplant.
+
+Ein neues Modul startet nur, wenn
+
+1. es einen **echten Anwendungsfall** gibt: mindestens ein Tool oder eine Auswertung, die es braucht, und
+2. mindestens eine Person es **betreut**, Vorschläge prüft und die Definitionen stimmig hält.
+
+Ideen, die beides noch nicht erfüllen, sammeln wir in den Discussions, nicht im Repo.
+
+Alle Module teilen sich einen Namensraum (`fb:`). **Facetten- und Begriffs-IDs sind über alle Module hinweg eindeutig**, das prüft der Validator. Ein Modul kann Facetten und Begriffe eines anderen Moduls über deren IDs wiederverwenden, statt sie zu kopieren. So werden zum Beispiel ein Schuss und ein Tor mit denselben Begriffen beschrieben.
+
 ## Regeln für Änderungen
 
 Eine GitHub Action prüft diese Regeln bei jedem Pull Request.
@@ -27,6 +40,7 @@ Eine GitHub Action prüft diese Regeln bei jedem Pull Request.
 6. **Rohdaten vor Kategorien.** Wo möglich, messbare Werte erfassen und Kategorien daraus berechnen.
 7. **Englisch und Deutsch sind Pflicht** für jede Bezeichnung und Definition. Weitere Sprachen sind optional und bleiben `draft`, bis Muttersprachler aus dem Floorball sie geprüft haben.
 8. **Pflichtfacetten sind in keinem Profil abgeschaltet.**
+9. **IDs sind über alle Module hinweg eindeutig.**
 
 ## Versionierung
 

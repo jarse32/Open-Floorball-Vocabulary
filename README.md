@@ -33,6 +33,12 @@ A goal can be a *power play* goal from a *counter attack* with a *drag shot* aft
 
 Strength state and game context come from league data without a click. All profiles share one vocabulary, so their data fits together.
 
+## Scope
+
+The vocabulary deliberately starts with **goals**. More areas are conceivable – tactical systems, defensive formations, penalties and more – but they will be added step by step, each as its own module, once the goal module has proven itself.
+
+**Next planned module: all shots**, not only goals. Most goal facets apply unchanged to every shot, and only with all shots can questions like *from which situations do we score best?* or an expected-goals model be answered. Ideas for further modules are collected in [Discussions](../../discussions).
+
 ## Get involved
 
 - 💬 **Ideas and questions:** [Discussions](../../discussions)

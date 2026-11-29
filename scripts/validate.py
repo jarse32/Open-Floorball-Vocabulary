@@ -200,6 +200,24 @@ def check_consistency(data: dict) -> None:
             errors.append(f"Facet {fid}: no active concepts.")
 
 
+def check_modules(path: Path, data: dict) -> None:
+    # IDs müssen über alle Module (Dateien im selben Ordner) hinweg eindeutig sein
+    own_facets = {f["id"] for f in data.get("facets", [])}
+    own_concepts = {c["id"] for c in data.get("concepts", [])}
+    for other in sorted(path.resolve().parent.glob("*.json")):
+        if other == path.resolve():
+            continue
+        try:
+            od = json.loads(other.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            errors.append(f"Module {other.name}: could not be read as JSON.")
+            continue
+        for fid in own_facets & {f["id"] for f in od.get("facets", [])}:
+            errors.append(f"Facet {fid}: ID also used in module {other.name}. Facet IDs must be unique across modules.")
+        for cid in own_concepts & {c["id"] for c in od.get("concepts", [])}:
+            errors.append(f"{cid}: ID also used in module {other.name}. Reuse it by reference instead of defining it twice.")
+
+
 def check_changes(data: dict, prev: dict) -> None:
     old = {c["id"]: c for c in prev.get("concepts", [])}
     new = {c["id"]: c for c in data.get("concepts", [])}
@@ -241,6 +259,7 @@ def main() -> int:
     check_schema(data)
     if not errors:
         check_consistency(data)
+        check_modules(args.vocabulary, data)
     if args.previous and args.previous.exists() and args.previous.stat().st_size > 0:
         prev = json.loads(args.previous.read_text(encoding="utf-8"))
         check_changes(data, prev)

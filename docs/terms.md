@@ -1,4 +1,4 @@
-# Open Floorball Vocabulary – v0.2.0
+# Open Floorball Vocabulary – v0.3.0
 
 Easier to browse: the [interactive term browser](https://jarse32.github.io/Open-Floorball-Vocabulary/).
 
@@ -243,13 +243,15 @@ _multiple choice_
 <a id="cause"></a>
 ### Error cause (goal against)
 
-Only for goals against, from the defending team's perspective.
+Errors that led to the goal against, from the defending team's perspective. Multiple choice, because goals against often result from a chain of errors.
+
+_multiple choice_
 
 _Only for goals against._
 
 | Term | Deutsch | Definition | ID |
 |---|---|---|---|
-| **No apparent error** | Kein erkennbarer Fehler | Goal against without a clear individual or tactical error. | `fb:cause.none` |
+| **No apparent error** | Kein erkennbarer Fehler | Goal against without a clear individual or tactical error. Not combined with other error causes. | `fb:cause.none` |
 | **Turnover in build-up** | Ballverlust im Aufbau | Loss of possession in the own half during the build-up. | `fb:cause.turnover_buildup` |
 | **Lost duel** | Verlorener Zweikampf | A decisive duel was lost. | `fb:cause.lost_duel` |
 | **Marking error** | Zuordnungsfehler | An opponent was unmarked or a space was left open. | `fb:cause.marking` |

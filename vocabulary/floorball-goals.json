@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/vocabulary.schema.json",
   "namespace": "fb",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "title": {
     "de": "Offenes Floorball-Vokabular",
     "en": "Open Floorball Vocabulary"
@@ -512,12 +512,12 @@
         "fi": "Virheen syy (päästetty maali)",
         "cs": "Příčina chyby (inkasovaný gól)"
       },
-      "cardinality": "single",
+      "cardinality": "multi",
       "required": false,
       "derivable": false,
       "definition": {
-        "de": "Nur für Gegentore aus Sicht der verteidigenden Mannschaft.",
-        "en": "Only for goals against, from the defending team's perspective."
+        "de": "Fehler, die zum Gegentor geführt haben, aus Sicht der verteidigenden Mannschaft. Mehrfachauswahl, weil Gegentore oft aus einer Kette von Fehlern entstehen.",
+        "en": "Errors that led to the goal against, from the defending team's perspective. Multiple choice, because goals against often result from a chain of errors."
       },
       "profiles": {
         "basic": "off",
@@ -2878,8 +2878,8 @@
         "cs": "Bez zjevné chyby"
       },
       "definition": {
-        "de": "Gegentor ohne klaren individuellen oder taktischen Fehler.",
-        "en": "Goal against without a clear individual or tactical error."
+        "de": "Gegentor ohne klaren individuellen oder taktischen Fehler. Wird nicht mit anderen Fehlerursachen kombiniert.",
+        "en": "Goal against without a clear individual or tactical error. Not combined with other error causes."
       },
       "broader": null,
       "status": "active",

@@ -1,4 +1,4 @@
-# Open Floorball Vocabulary – v0.2.0
+# Open Floorball Vocabulary – v0.3.0
 
 Easier to browse: the [interactive term browser](https://jarse32.github.io/Open-Floorball-Vocabulary/).
 
@@ -245,13 +245,15 @@ _multiple choice_
 <a id="cause"></a>
 ### Příčina chyby (inkasovaný gól)
 
-Only for goals against, from the defending team's perspective.
+Errors that led to the goal against, from the defending team's perspective. Multiple choice, because goals against often result from a chain of errors.
+
+_multiple choice_
 
 _Only for goals against._
 
 | Term | English | Definition | ID |
 |---|---|---|---|
-| **Bez zjevné chyby** | No apparent error | Goal against without a clear individual or tactical error. | `fb:cause.none` |
+| **Bez zjevné chyby** | No apparent error | Goal against without a clear individual or tactical error. Not combined with other error causes. | `fb:cause.none` |
 | **Ztráta míčku v rozehrávce** | Turnover in build-up | Loss of possession in the own half during the build-up. | `fb:cause.turnover_buildup` |
 | **Prohraný souboj** | Lost duel | A decisive duel was lost. | `fb:cause.lost_duel` |
 | **Chyba v pokrývání** | Marking error | An opponent was unmarked or a space was left open. | `fb:cause.marking` |

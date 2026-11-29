@@ -2,6 +2,11 @@
 
 All changes to the vocabulary are documented here. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning according to [SemVer](https://semver.org/). Entries are in English; German labels and definitions are part of the vocabulary itself.
 
+## [0.3.0] – 2026-11-30
+
+### Changed
+- **Error cause** (`cause`) is now **multiple choice**, because goals against often result from a chain of errors. `fb:cause.none` is not combined with other causes. Tools must store this attribute as a list; existing single values can be converted to a list with one entry. Statistics count goals in which an error was involved, so shares no longer add up to 100 %.
+
 ## [0.2.0] – 2026-11-30
 
 ### Added

@@ -8,7 +8,7 @@ Diese Seite ist für alle, die Tools auf dem Vokabular bauen oder Änderungen vo
 
 Das Vokabular steht in einer Datei, [`vocabulary/floorball-goals.json`](vocabulary/floorball-goals.json), geprüft gegen [`schema/vocabulary.schema.json`](schema/vocabulary.schema.json).
 
-- **Facetten** – für Nutzer *Merkmale* genannt – sind unabhängige Fragen an ein Tor (Entstehung, Schusstechnik, letzte Vorlage …). Jede ist eine Einfachauswahl, außer den Zusatzmerkmalen.
+- **Facetten** – für Nutzer *Merkmale* genannt – sind unabhängige Fragen an ein Tor (Entstehung, Schusstechnik, letzte Vorlage …). Die meisten sind eine Einfachauswahl; Zusatzmerkmale und Fehlerursache sind eine Mehrfachauswahl.
 - **Begriffe** (`concepts`) gehören zu einer Facette und können einen Oberbegriff haben (`broader`). Fein getaggte Daten lassen sich immer auf der höheren Ebene auswerten.
 - **Rohfelder** sind messbare Werte (`pass_count`, `shot_location`, `time_to_goal_s`, `players_involved`), aus denen Kategorien berechnet werden.
 - **Profile** (`basic`, `extended`, `detailed`) legen je Facette fest, ob ein Tool sie abfragt: `off`, `top` (nur oberste Ebene) oder `all`. `askWhen` macht eine Facette bedingt, z. B. wird die Standardsituation nur nach Entstehung = Nach Standard gefragt. `perspective: against` kennzeichnet Facetten nur für Gegentore.

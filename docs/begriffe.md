@@ -1,4 +1,4 @@
-# Offenes Floorball-Vokabular – v0.2.0
+# Offenes Floorball-Vokabular – v0.3.0
 
 Bequemer zum Stöbern: die [interaktive Begriffsübersicht](https://jarse32.github.io/Open-Floorball-Vocabulary/?lang=de).
 
@@ -243,13 +243,15 @@ _Mehrfachauswahl_
 <a id="cause"></a>
 ### Fehlerursache (Gegentor)
 
-Nur für Gegentore aus Sicht der verteidigenden Mannschaft.
+Fehler, die zum Gegentor geführt haben, aus Sicht der verteidigenden Mannschaft. Mehrfachauswahl, weil Gegentore oft aus einer Kette von Fehlern entstehen.
+
+_Mehrfachauswahl_
 
 _Nur bei Gegentoren._
 
 | Begriff | English | Definition | ID |
 |---|---|---|---|
-| **Kein erkennbarer Fehler** | No apparent error | Gegentor ohne klaren individuellen oder taktischen Fehler. | `fb:cause.none` |
+| **Kein erkennbarer Fehler** | No apparent error | Gegentor ohne klaren individuellen oder taktischen Fehler. Wird nicht mit anderen Fehlerursachen kombiniert. | `fb:cause.none` |
 | **Ballverlust im Aufbau** | Turnover in build-up | Ballverlust in der eigenen Hälfte während des Spielaufbaus. | `fb:cause.turnover_buildup` |
 | **Verlorener Zweikampf** | Lost duel | Entscheidender Zweikampf wurde verloren. | `fb:cause.lost_duel` |
 | **Zuordnungsfehler** | Marking error | Gegenspieler war ungedeckt oder Raum unbesetzt. | `fb:cause.marking` |

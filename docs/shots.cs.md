@@ -1,4 +1,4 @@
-# Open Floorball Vocabulary – Střely – v0.1.0
+# Open Floorball Vocabulary – Střely – v0.4.0
 
 Easier to browse: the [interactive term browser](https://jarse32.github.io/Open-Floorball-Vocabulary/?lang=cs&module=shots).
 

@@ -218,6 +218,9 @@ def check_modules(path: Path, data: dict) -> None:
             errors.append(f"Facet {fid}: ID also used in module {other.name}. Facet IDs must be unique across modules.")
         for cid in own_concepts & {c["id"] for c in od.get("concepts", [])}:
             errors.append(f"{cid}: ID also used in module {other.name}. Reuse it by reference instead of defining it twice.")
+        # Alle Module tragen dieselbe Versionsnummer (= Release-Tag)
+        if od.get("version") != data.get("version"):
+            errors.append(f"Version {data.get('version')} differs from module {other.name} ({od.get('version')}). All modules share one version.")
         theirs = {r["id"]: r for r in od.get("rawFields", [])}
         for r in data.get("rawFields", []):
             if r["id"] in theirs and theirs[r["id"]] != r:

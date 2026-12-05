@@ -1,4 +1,4 @@
-# Open Floorball Vocabulary – Schüsse – v0.1.0
+# Open Floorball Vocabulary – Schüsse – v0.4.0
 
 Bequemer zum Stöbern: die [interaktive Begriffsübersicht](https://jarse32.github.io/Open-Floorball-Vocabulary/?lang=de&module=shots).
 

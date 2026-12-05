@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/vocabulary.schema.json",
   "namespace": "fb",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "title": {
     "de": "Open Floorball Vocabulary – Schüsse",
     "en": "Open Floorball Vocabulary – Shots",
@@ -369,7 +369,7 @@
       },
       "broader": null,
       "status": "active",
-      "since": "0.1.0",
+      "since": "0.4.0",
       "replacedBy": null,
       "mappings": [
         {
@@ -395,7 +395,7 @@
       },
       "broader": "fb:shot_result.on_target",
       "status": "active",
-      "since": "0.1.0",
+      "since": "0.4.0",
       "replacedBy": null,
       "mappings": [
         {
@@ -421,7 +421,7 @@
       },
       "broader": "fb:shot_result.on_target",
       "status": "active",
-      "since": "0.1.0",
+      "since": "0.4.0",
       "replacedBy": null,
       "mappings": [
         {
@@ -447,7 +447,7 @@
       },
       "broader": null,
       "status": "active",
-      "since": "0.1.0",
+      "since": "0.4.0",
       "replacedBy": null
     },
     {
@@ -466,7 +466,7 @@
       },
       "broader": "fb:shot_result.off_target",
       "status": "active",
-      "since": "0.1.0",
+      "since": "0.4.0",
       "replacedBy": null,
       "mappings": [
         {
@@ -492,7 +492,7 @@
       },
       "broader": "fb:shot_result.off_target",
       "status": "active",
-      "since": "0.1.0",
+      "since": "0.4.0",
       "replacedBy": null,
       "mappings": [
         {
@@ -518,7 +518,7 @@
       },
       "broader": null,
       "status": "active",
-      "since": "0.1.0",
+      "since": "0.4.0",
       "replacedBy": null,
       "mappings": [
         {

@@ -4,14 +4,13 @@ All changes to the vocabulary are documented here. Format based on [Keep a Chang
 
 ## [0.4.0] – 2026-12-05
 
-Goals module 0.4.0, new shots module 0.1.0.
-
 ### Added
-- **Shots module** (`vocabulary/floorball-shots.json`, v0.1.0, draft) for every shot attempt, not only goals. New attribute **shot result** (`shot_result`): on target (goal, saved), off target (wide, post or crossbar) and blocked. Posts and crossbar do not count as shots on target, as in ice hockey and the German Saisonmanager. Strength state, origin, set piece, finishing situation, last pass, shot technique, shot zone and additional features are reused from the goals module with profiles suited to 40–50 shots per game.
+- **Shots module** (`vocabulary/floorball-shots.json`, draft) for every shot attempt, not only goals. New attribute **shot result** (`shot_result`): on target (goal, saved), off target (wide, post or crossbar) and blocked. Posts and crossbar do not count as shots on target, as in ice hockey and the German Saisonmanager. Strength state, origin, set piece, finishing situation, last pass, shot technique, shot zone and additional features are reused from the goals module with profiles suited to 40–50 shots per game.
 - **Metrics** for shots: shots, shots on target, unblocked shots, shooting percentage, on-target percentage and save percentage, each with a formula over the terms.
 - **Rebound off the boards** (`fb:finish.rebound.board`) as a fourth narrower term of rebound.
 - **Alignment with the German Saisonmanager** (`saisonmanager`, beta shot data of API v2.10.0): shot results, strength values, free hit, penalty shot, empty net and extra attacker. Its `situation` counts penalties only and is therefore only `relatedMatch` to our strength state, which counts field players. The scheme also documents how its normalised shot coordinates convert to `shot_location`.
 - Schema: `uses` (reuse facets of other modules) and `metrics`. Validator checks both, plus identical shared raw fields.
+- All modules share one version number, which is also the release tag.
 - Term browser: switch between the goals and shots modules (`?module=shots`), metrics, mappings grouped by classification.
 
 ### Changed

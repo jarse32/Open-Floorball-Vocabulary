@@ -19,7 +19,7 @@ Das Vokabular steht in Moduldateien in `vocabulary/` – derzeit [`floorball-goa
 
 ## Module
 
-Das Vokabular wächst in **Modulen**, eine Datei pro Bereich in `vocabulary/`, jede mit eigener Version. Heute gibt es zwei: `floorball-goals.json` und `floorball-shots.json`. Jedes Modul hat seine eigene Version; ein GitHub-Release bündelt den aktuellen Stand aller Module.
+Das Vokabular wächst in **Modulen**, eine Datei pro Bereich in `vocabulary/`. Heute gibt es zwei: `floorball-goals.json` und `floorball-shots.json`. Alle Module teilen sich eine Versionsnummer, die zugleich das Release-Tag ist. Ein Modul ohne inhaltliche Änderung behält seinen Inhalt und zieht nur die neue Nummer mit.
 
 Ein neues Modul startet nur, wenn
 

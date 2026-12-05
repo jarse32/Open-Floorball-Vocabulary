@@ -19,7 +19,7 @@ The vocabulary lives in module files in `vocabulary/` – currently [`floorball-
 
 ## Modules
 
-The vocabulary grows in **modules**, one file per area in `vocabulary/`, each with its own version. Today there are two: `floorball-goals.json` and `floorball-shots.json`. Each module has its own version; a GitHub release bundles the current state of all modules.
+The vocabulary grows in **modules**, one file per area in `vocabulary/`. Today there are two: `floorball-goals.json` and `floorball-shots.json`. All modules share one version number, which is also the release tag. A module whose content did not change keeps its content but moves to the new number.
 
 A new module starts only when
 

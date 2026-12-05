@@ -53,6 +53,11 @@
   .flags { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; }
   .flag { font-size: 11.5px; padding: 1px 7px; border-radius: 6px; background: var(--chip); color: var(--muted); }
   .flag.req { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+  .flag.reuse { border: 1px dashed var(--line); background: transparent; }
+  .metrics { list-style: none; margin: 0; padding: 0; font-size: 14.5px; }
+  .metrics li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .metrics li:last-child { border-bottom: 0; }
+  .metrics code { display: inline-block; margin-top: 3px; font-size: 12px; }
   ul.terms { list-style: none; margin: 0; padding: 0; }
   ul.terms ul { list-style: none; margin: 0 0 0 14px; padding: 0 0 0 10px; border-left: 1px solid var(--line); }
   .term { display: block; width: 100%; text-align: left; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 14.5px; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
@@ -102,6 +107,7 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" autocomplete="off" aria-labelledby="searchLabel">
     </label>
+    <div class="seg" id="modules" role="group" aria-label="Module"></div>
     <div class="seg" id="profiles" role="group" aria-label="Profile"></div>
     <select id="lang" aria-label="Language"></select>
   </div>
@@ -125,6 +131,9 @@
 const UI = {
   en: {
     lead: "A shared, open vocabulary for describing goals in floorball – for video analysis, statistics apps, coaching and research. Click a term for details.",
+    leadShots: "The shots module describes every shot attempt, not only goals. Only the shot result is new; the other attributes are reused from the goals module. Click a term for details.",
+    reused: "from goals module", metrics: "Metrics", metricsIntro: "Standard figures calculated from the terms.",
+    schemes: { kihu2016: "KIHU goal analysis (WFC 2016)", saisonmanager: "Saisonmanager shot data (beta)" },
     search: "Search terms, e.g. drag shot or counter", all: "All terms",
     required: "required", multi: "multiple choice", derivable: "derived automatically",
     askedIf: "only if", against: "goals against only", top: "top level only",
@@ -139,10 +148,13 @@ const UI = {
     license: "The vocabulary is released under CC0 1.0 and may be used by anyone without conditions.",
     privacy: "This page sets no cookies, loads no external content and collects no data itself. It is hosted on GitHub Pages; GitHub processes technically necessary data such as IP addresses.",
     repo: "Source and discussion on GitHub", privacyLink: "GitHub Privacy Statement",
-    match: { exactMatch: "same meaning", closeMatch: "very similar", broadMatch: "KIHU term is broader", narrowMatch: "KIHU term is narrower", relatedMatch: "related" }
+    match: { exactMatch: "same meaning", closeMatch: "very similar", broadMatch: "external term is broader", narrowMatch: "external term is narrower", relatedMatch: "related" }
   },
   de: {
     lead: "Ein gemeinsames, offenes Vokabular zur Beschreibung von Toren im Floorball – für Videoanalyse, Statistik-Apps, Training und Forschung. Klick auf einen Begriff für Details.",
+    leadShots: "Das Schussmodul beschreibt jeden Schussversuch, nicht nur Tore. Neu ist nur das Schussergebnis, die übrigen Merkmale kommen aus dem Tor-Modul. Klick auf einen Begriff für Details.",
+    reused: "aus dem Tor-Modul", metrics: "Kennzahlen", metricsIntro: "Standardwerte, die sich aus den Begriffen berechnen.",
+    schemes: { kihu2016: "KIHU-Toranalyse (WM 2016)", saisonmanager: "Saisonmanager-Schussdaten (Beta)" },
     search: "Begriffe suchen, z. B. Schlenzer oder Konter", all: "Alle Begriffe",
     required: "Pflicht", multi: "Mehrfachauswahl", derivable: "automatisch ableitbar",
     askedIf: "nur wenn", against: "nur Gegentore", top: "nur oberste Ebene",
@@ -156,16 +168,22 @@ const UI = {
     license: "Das Vokabular steht unter CC0 1.0 und darf von allen ohne Bedingungen genutzt werden.",
     privacy: "Diese Seite setzt keine Cookies, lädt keine externen Inhalte und erhebt selbst keine Daten. Sie wird über GitHub Pages bereitgestellt; GitHub verarbeitet dabei technisch notwendige Daten wie IP-Adressen.",
     repo: "Quelle und Diskussion auf GitHub", privacyLink: "Datenschutzerklärung von GitHub",
-    match: { exactMatch: "gleiche Bedeutung", closeMatch: "sehr ähnlich", broadMatch: "KIHU-Begriff weiter gefasst", narrowMatch: "KIHU-Begriff enger gefasst", relatedMatch: "verwandt" }
+    match: { exactMatch: "gleiche Bedeutung", closeMatch: "sehr ähnlich", broadMatch: "externer Begriff weiter gefasst", narrowMatch: "externer Begriff enger gefasst", relatedMatch: "verwandt" }
   }
 };
 const REPO = "https://github.com/jarse32/Open-Floorball-Vocabulary";
 const PROFILE_ORDER = ["", "basic", "extended", "detailed"];
+// Module: Datei, Kürzel in der URL, Name im Umschalter
+const MODULES = [
+  { file: "floorball-goals", key: "", name: { en: "Goals", de: "Tore", sv: "Mål", fi: "Maalit", cs: "Góly" } },
+  { file: "floorball-shots", key: "shots", name: { en: "Shots", de: "Schüsse", sv: "Skott", fi: "Laukaukset", cs: "Střely" } }
+];
 
 // Zustand aus der URL lesen (Sprache, Profil, Suche)
 const params = new URLSearchParams(location.search);
-const state = { lang: params.get("lang") || "", profile: params.get("profile") || "", q: params.get("q") || "" };
-let V = null, byId = {}, facetsById = {};
+const state = { lang: params.get("lang") || "", profile: params.get("profile") || "", q: params.get("q") || "", module: params.get("module") || "" };
+// RAW: geladene Moduldateien; V: aktuelles Modul inklusive übernommener Merkmale
+let RAW = {}, V = null, byId = {}, facetsById = {}, conceptModule = {};
 
 const $ = (id) => document.getElementById(id);
 const ui = () => Object.assign({}, UI.en, UI[state.lang] || {});
@@ -195,6 +213,7 @@ function syncUrl() {
   if (state.lang && state.lang !== "en") p.set("lang", state.lang);
   if (state.profile) p.set("profile", state.profile);
   if (state.q) p.set("q", state.q);
+  if (state.module) p.set("module", state.module);
   const s = p.toString();
   history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
 }
@@ -206,7 +225,10 @@ function renderChrome() {
   document.title = tr(V.title) + " – v" + V.version;
   $("version").textContent = "v" + V.version;
   $("draftBadge").textContent = u.draft;
-  $("lead").textContent = u.lead;
+  $("lead").textContent = state.module === "shots" ? u.leadShots : u.lead;
+  // Modul-Umschalter
+  $("modules").innerHTML = MODULES.filter((m) => RAW[m.file]).map((m) =>
+    `<button type="button" data-module="${m.key}" aria-pressed="${state.module === m.key}">${esc(tr(m.name))}</button>`).join("");
   $("q").placeholder = u.search;
   $("searchLabel").textContent = u.search;
   // Profil-Schalter
@@ -264,6 +286,7 @@ function renderContent() {
         flags.push(`<span class="flag">${esc(u.askedIf)}: ${esc(names)}</span>`);
       }
       if (f.perspective === "against") flags.push(`<span class="flag">${esc(u.against)}</span>`);
+      if (f._reused) flags.push(`<span class="flag reuse">${esc(u.reused)}</span>`);
 
       shownFacets++;
       shownTerms += pool.length;
@@ -275,6 +298,11 @@ function renderContent() {
     if (cards) html += `<section class="phase"><h2>${esc(tr(ph.label))}</h2><div class="grid">${cards}</div></section>`;
   }
 
+  // Kennzahlen des Moduls, nicht bei der Suche
+  if (!searching && (V.metrics || []).length) {
+    const items = V.metrics.map((m) => `<li><strong>${esc(tr(m.label))}</strong> – ${esc(tr(m.definition))}<br><code>${esc(m.formula)}</code></li>`).join("");
+    html += `<section class="phase"><h2>${esc(u.metrics)}</h2><section class="card"><p class="fdef">${esc(u.metricsIntro)}</p><ul class="metrics">${items}</ul></section></section>`;
+  }
   $("content").innerHTML = html || `<p class="empty">${esc(u.none)}</p>`;
   $("summary").textContent = searching ? u.summarySearch(hits)
     : state.profile ? u.summaryProfile(asked, askedTerms, derived) : u.summaryAll(shownFacets, shownTerms);
@@ -292,7 +320,9 @@ function openTerm(id) {
     return `<tr><td>${esc(l.name)}</td><td>${label ? esc(label) + draft : "–"}</td></tr>`;
   }).join("");
   const alts = (c.altLabels || []).map((a) => a[state.lang] || a.en || a.de).filter(Boolean);
-  const maps = (c.mappings || []).map((m) => `<li>“${esc(m.label)}” – ${esc(u.match[m.match] || m.match)}</li>`).join("");
+  const schemes = [...new Set((c.mappings || []).map((m) => m.scheme))];
+  const maps = schemes.map((sid) => `<h4>${esc((u.schemes || {})[sid] || sid)}</h4><ul class="kids">` +
+    c.mappings.filter((m) => m.scheme === sid).map((m) => `<li>“${esc(m.label)}” – ${esc(u.match[m.match] || m.match)}</li>`).join("") + "</ul>").join("");
 
   $("dBody").innerHTML = `
     <header>
@@ -304,7 +334,7 @@ function openTerm(id) {
     ${c.notes ? `<p><strong>${esc(u.note)}:</strong> ${esc(tr(c.notes))}</p>` : ""}
     ${kids.length ? `<h4>${esc(u.narrower)}</h4><ul class="kids">${kids.map((k) => `<li><button type="button" class="linkbtn" data-id="${k.id}">${esc(tr(k.label))}</button></li>`).join("")}</ul>` : ""}
     <h4>${esc(u.translations)}</h4><table class="langs">${langs}</table>
-    ${maps ? `<h4>${esc(u.kihu)}</h4><ul class="kids">${maps}</ul>` : ""}
+    ${maps}
     <h4>ID</h4>
     <div class="idrow"><code>${esc(c.id)}</code><button type="button" class="btn" id="dCopy">${esc(u.copy)}</button><a class="btn" href="#${encodeURIComponent(c.id)}">${esc(u.link)}</a></div>`;
 
@@ -321,6 +351,11 @@ function bind() {
   $("q").value = state.q;
   $("q").addEventListener("input", (e) => { state.q = e.target.value; syncUrl(); renderContent(); });
   $("lang").addEventListener("change", (e) => { state.lang = e.target.value; syncUrl(); renderChrome(); renderContent(); });
+  $("modules").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-module]");
+    if (!b) return;
+    state.module = b.dataset.module; buildView(); syncUrl(); renderChrome(); renderContent();
+  });
   $("profiles").addEventListener("click", (e) => {
     const b = e.target.closest("[data-profile]");
     if (!b) return;
@@ -333,19 +368,50 @@ function bind() {
   const d = $("dlg");
   d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
   d.addEventListener("close", () => history.replaceState(null, "", location.pathname + location.search));
-  window.addEventListener("hashchange", () => openTerm(decodeURIComponent(location.hash.slice(1))));
+  window.addEventListener("hashchange", () => { const id = decodeURIComponent(location.hash.slice(1)); moduleFor(id); openTerm(id); });
 }
 
+// Sicht auf das gewählte Modul: eigene Merkmale plus übernommene mit eigenen Profilen
+function buildView() {
+  const mod = MODULES.find((m) => m.key === state.module && RAW[m.file]) || MODULES[0];
+  state.module = mod.key;
+  const d = RAW[mod.file];
+  const facets = [...d.facets], concepts = [...d.concepts];
+  for (const u of d.uses || []) {
+    const src = RAW[u.module];
+    if (!src) continue;
+    const f = src.facets.find((x) => x.id === u.facet);
+    if (!f) continue;
+    facets.push(Object.assign({}, f, { phase: u.phase, profiles: u.profiles, required: false, _reused: true }));
+    concepts.push(...src.concepts.filter((c) => c.facet === u.facet));
+  }
+  V = Object.assign({}, d, { facets, concepts });
+}
+// Begriff aus einem anderen Modul per Link geöffnet: dorthin wechseln
+function moduleFor(id) {
+  const file = conceptModule[id];
+  const here = V.concepts.some((c) => c.id === id);
+  if (here || !file) return;
+  state.module = MODULES.find((m) => m.file === file).key;
+  buildView(); syncUrl(); renderChrome(); renderContent();
+}
 async function init() {
-  try {
-    const res = await fetch("floorball-goals.json", { cache: "no-cache" });
-    V = await res.json();
-  } catch (err) {
+  // Alle Module laden; fehlt eines, bleibt der Rest nutzbar
+  await Promise.all(MODULES.map(async (m) => {
+    try {
+      const res = await fetch(m.file + ".json", { cache: "no-cache" });
+      if (res.ok) RAW[m.file] = await res.json();
+    } catch (_) { /* Modul nicht verfügbar */ }
+  }));
+  if (!RAW[MODULES[0].file]) {
     $("loading").textContent = "The vocabulary could not be loaded.";
     return;
   }
-  V.concepts.forEach((c) => (byId[c.id] = c));
-  V.facets.forEach((f) => (facetsById[f.id] = f));
+  for (const [file, d] of Object.entries(RAW)) {
+    d.concepts.forEach((c) => { byId[c.id] = c; conceptModule[c.id] = file; });
+    d.facets.forEach((f) => (facetsById[f.id] = f));
+  }
+  buildView();
   // Sprache: URL, sonst Browsersprache, sonst Englisch
   const codes = V.languages.map((l) => l.code);
   if (!codes.includes(state.lang)) {
@@ -357,7 +423,7 @@ async function init() {
   bind();
   renderChrome();
   renderContent();
-  if (location.hash.length > 1) openTerm(decodeURIComponent(location.hash.slice(1)));
+  if (location.hash.length > 1) { moduleFor(decodeURIComponent(location.hash.slice(1))); openTerm(decodeURIComponent(location.hash.slice(1))); }
 }
 init();
 </script>

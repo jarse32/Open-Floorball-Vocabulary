@@ -1,8 +1,12 @@
-# Offenes Floorball-Vokabular – v0.3.0
+# Offenes Floorball-Vokabular – v0.4.0
 
 Bequemer zum Stöbern: die [interaktive Begriffsübersicht](https://jarse32.github.io/Open-Floorball-Vocabulary/?lang=de).
 
 Andere Sprachen: [English](terms.md) · [Svenska](terms.sv.md) · [Suomi](terms.fi.md) · [Čeština](terms.cs.md)
+
+Module: **Tore** · [Schüsse](schuesse.md)
+
+Kontrolliertes Vokabular zur Beschreibung von Toren im Floorball, gegliedert in Merkmale.
 
 ## Inhalt
 
@@ -181,10 +185,11 @@ In welcher Situation der Abschluss erfolgt: aus der Ballführung, direkt aus dem
 | **Aus der Ballführung** | From possession | Abschluss nach Ballannahme oder aus dem Dribbling. | `fb:finish.controlled` |
 | **Direktabnahme** | One-timer | Ball wird ohne Annahme direkt aus dem Pass verwertet. | `fb:finish.one_timer` |
 | **Volley** | Volley | Ball wird aus der Luft verwertet. | `fb:finish.volley` |
-| **Nachschuss** | Rebound | Verwertung eines abgeprallten und dadurch freien Balls, egal ob er vom Torhüter, vom Pfosten oder von einem Feldspieler abgeprallt ist. | `fb:finish.rebound` |
+| **Nachschuss** | Rebound | Verwertung eines abgeprallten und dadurch freien Balls, egal ob er vom Torhüter, vom Pfosten, von einem Feldspieler oder von der Bande abgeprallt ist. | `fb:finish.rebound` |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ Nach Torhüterparade | After a save | Der Ball prallt nach einer Parade vom Torhüter ab und wird verwertet. | `fb:finish.rebound.goalie` |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ Nach Pfosten oder Latte | Off the post or crossbar | Der Ball prallt vom Pfosten oder von der Latte ab und wird verwertet. | `fb:finish.rebound.post` |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ Nach Block | After a block | Der Ball prallt von einem Feldspieler ab, meist nach einem geblockten Schuss, und wird verwertet. | `fb:finish.rebound.block` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ Nach Bande | Off the boards | Der Ball prallt von der Bande ab, etwa nach einem Schuss am Tor vorbei, und wird verwertet. | `fb:finish.rebound.board` |
 | **Ablenkung** | Deflection / tip-in | Angreifer lenkt einen Schuss oder Pass gezielt ab. Ein Ball, der erst frei wird und dann verwertet wird, ist ein Nachschuss. | `fb:finish.deflection` |
 | **Ausspielen** | Deke | Torhüter wird mit Finte ausgespielt, Ball wird ins Tor geschoben. | `fb:finish.deke` |
 | **Ums Tor** | Wraparound | Angreifer umläuft das Tor und schließt von der Seite ab. | `fb:finish.wraparound` |

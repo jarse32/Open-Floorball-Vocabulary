@@ -1,0 +1,532 @@
+{
+  "$schema": "../schema/vocabulary.schema.json",
+  "namespace": "fb",
+  "version": "0.1.0",
+  "title": {
+    "de": "Open Floorball Vocabulary – Schüsse",
+    "en": "Open Floorball Vocabulary – Shots",
+    "sv": "Open Floorball Vocabulary – Skott",
+    "fi": "Open Floorball Vocabulary – Laukaukset",
+    "cs": "Open Floorball Vocabulary – Střely"
+  },
+  "description": {
+    "de": "Modul für alle Torschüsse, nicht nur Tore. Neu ist nur das Schussergebnis; Spielstärke, Spielaufbau, Abschluss und Technik werden aus dem Tor-Modul per ID wiederverwendet. Deren Definitionen sind aus Sicht eines Tores formuliert und gelten sinngemäß für jeden Schuss.",
+    "en": "Module for all shot attempts, not only goals. Only the shot result is new; strength state, attack origin, finish and technique are reused from the goals module by ID. Their definitions are phrased for goals and apply equally to any shot."
+  },
+  "languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "status": "required"
+    },
+    {
+      "code": "de",
+      "name": "Deutsch",
+      "status": "required"
+    },
+    {
+      "code": "sv",
+      "name": "Svenska",
+      "status": "draft",
+      "scope": "labels"
+    },
+    {
+      "code": "fi",
+      "name": "Suomi",
+      "status": "draft",
+      "scope": "labels"
+    },
+    {
+      "code": "cs",
+      "name": "Čeština",
+      "status": "draft",
+      "scope": "labels"
+    }
+  ],
+  "phases": [
+    {
+      "id": "result",
+      "label": {
+        "de": "Ergebnis des Schusses",
+        "en": "Shot result",
+        "sv": "Skottets utfall",
+        "fi": "Laukauksen lopputulos",
+        "cs": "Výsledek střely"
+      }
+    },
+    {
+      "id": "situation",
+      "label": {
+        "en": "Game situation",
+        "de": "Spielsituation",
+        "sv": "Spelsituation",
+        "fi": "Pelitilanne",
+        "cs": "Herní situace"
+      }
+    },
+    {
+      "id": "attack",
+      "label": {
+        "en": "How the attack started",
+        "de": "Wie der Angriff begann",
+        "sv": "Hur anfallet började",
+        "fi": "Hyökkäyksen synty",
+        "cs": "Začátek útoku"
+      }
+    },
+    {
+      "id": "finish",
+      "label": {
+        "en": "The finish",
+        "de": "Der Abschluss",
+        "sv": "Avslutet",
+        "fi": "Viimeistely",
+        "cs": "Zakončení"
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "id": "basic",
+      "label": {
+        "en": "Basic",
+        "de": "Basis",
+        "sv": "Bas",
+        "fi": "Perus",
+        "cs": "Základní"
+      },
+      "definition": {
+        "de": "Nur das Schussergebnis, dazu was sich automatisch ableiten lässt. Eine Frage pro Schuss – bei 40 bis 50 Schüssen pro Spiel bleibt das machbar.",
+        "en": "Only the shot result, plus what can be derived automatically. One question per shot – manageable at 40 to 50 shots per game."
+      },
+      "rawFields": []
+    },
+    {
+      "id": "extended",
+      "label": {
+        "en": "Extended",
+        "de": "Erweitert",
+        "sv": "Utökad",
+        "fi": "Laajennettu",
+        "cs": "Rozšířený"
+      },
+      "definition": {
+        "de": "Ergebnis, Spielstärke, Spielaufbau und Abschlusssituation sowie die Abschlussposition – für Training und Spielanalyse.",
+        "en": "Result, strength state, attack origin and finishing situation, plus the shot location – for coaching and match analysis."
+      },
+      "rawFields": [
+        "shot_location"
+      ]
+    },
+    {
+      "id": "detailed",
+      "label": {
+        "en": "Detailed",
+        "de": "Detail",
+        "sv": "Detaljerad",
+        "fi": "Yksityiskohtainen",
+        "cs": "Podrobný"
+      },
+      "definition": {
+        "de": "Zusätzlich Schusstechnik, Pass vor dem Abschluss, Abschlusszone und Zusatzmerkmale – für Forschung und Scouting.",
+        "en": "Adds shot technique, pass before the shot, shot zone and additional features – for research and scouting."
+      },
+      "rawFields": [
+        "shot_location"
+      ]
+    }
+  ],
+  "mappingSchemes": [
+    {
+      "id": "saisonmanager",
+      "title": "Saisonmanager API – detailed_stats (beta)",
+      "citation": "Floorball Deutschland: Saisonmanager API v2.10.0 (2026), endpoints games/:id/detailed_stats and leagues/:id/shot_stats. Shot data comes from the beta tablet mode and exists only for selected games. Field values as observed in the API documentation and sample games. Shot coordinates x and y are shares from 0 to 1 of court length and width, x measured from the end line being attacked; converted to shot_location as x = 40 · (1 − x) and y = 20 · y (orientation of y still to be confirmed).",
+      "url": "https://saisonmanager.de"
+    }
+  ],
+  "rawFields": [
+    {
+      "id": "shot_location",
+      "type": "point",
+      "label": {
+        "de": "Abschlussposition",
+        "en": "Shot location"
+      },
+      "definition": {
+        "de": "Koordinaten des Abschlusses in Metern: x = 0 an der eigenen Grundlinie bis 40 an der gegnerischen, y = 0 bis 20 von links nach rechts in Angriffsrichtung. Grundlage für das Merkmal Abschlusszone.",
+        "en": "Shot coordinates in metres: x = 0 at the own end line to 40 at the opponent's, y = 0 to 20 from left to right in the direction of attack. Basis for the attribute shot zone."
+      }
+    }
+  ],
+  "facets": [
+    {
+      "id": "shot_result",
+      "label": {
+        "de": "Schussergebnis",
+        "en": "Shot result",
+        "sv": "Skottresultat",
+        "fi": "Laukauksen tulos",
+        "cs": "Výsledek střely"
+      },
+      "cardinality": "single",
+      "required": true,
+      "derivable": false,
+      "definition": {
+        "de": "Was aus dem Schuss wurde. Als Schuss zählt jeder Versuch, aufs Tor zu schießen, auch wenn er geblockt wird. Pfosten und Latte zählen nicht als Schuss aufs Tor, wie im Eishockey und im Saisonmanager. Liefert der Saisonmanager Schussdaten für das Spiel (bisher nur Beta), lässt es sich übernehmen.",
+        "en": "What became of the shot. Every attempt to shoot at goal counts as a shot, including blocked ones. Hitting the post or crossbar does not count as a shot on target, as in ice hockey and the German Saisonmanager. Can be imported where the league system provides shot data for the game (currently beta in the German Saisonmanager)."
+      },
+      "profiles": {
+        "basic": "all",
+        "extended": "all",
+        "detailed": "all"
+      },
+      "perspective": "both",
+      "phase": "result"
+    }
+  ],
+  "uses": [
+    {
+      "module": "floorball-goals",
+      "facet": "strength",
+      "phase": "situation",
+      "profiles": {
+        "basic": "top",
+        "extended": "all",
+        "detailed": "all"
+      },
+      "notes": {
+        "de": "Der Saisonmanager liefert die Spielstärke bisher nur für Schüsse, die zu einem Tor führten.",
+        "en": "The German Saisonmanager currently provides the strength state only for shots that led to a goal."
+      }
+    },
+    {
+      "module": "floorball-goals",
+      "facet": "origin",
+      "phase": "attack",
+      "profiles": {
+        "basic": "off",
+        "extended": "top",
+        "detailed": "all"
+      }
+    },
+    {
+      "module": "floorball-goals",
+      "facet": "setpiece",
+      "phase": "attack",
+      "profiles": {
+        "basic": "off",
+        "extended": "top",
+        "detailed": "all"
+      },
+      "notes": {
+        "de": "Freischlag und Penalty liefert der Saisonmanager als eigene Kennzeichen pro Schuss.",
+        "en": "The German Saisonmanager flags free hits and penalty shots for each shot."
+      }
+    },
+    {
+      "module": "floorball-goals",
+      "facet": "finish",
+      "phase": "finish",
+      "profiles": {
+        "basic": "off",
+        "extended": "all",
+        "detailed": "all"
+      }
+    },
+    {
+      "module": "floorball-goals",
+      "facet": "pass",
+      "phase": "finish",
+      "profiles": {
+        "basic": "off",
+        "extended": "off",
+        "detailed": "all"
+      }
+    },
+    {
+      "module": "floorball-goals",
+      "facet": "shot",
+      "phase": "finish",
+      "profiles": {
+        "basic": "off",
+        "extended": "off",
+        "detailed": "all"
+      }
+    },
+    {
+      "module": "floorball-goals",
+      "facet": "zone",
+      "phase": "finish",
+      "profiles": {
+        "basic": "off",
+        "extended": "off",
+        "detailed": "all"
+      }
+    },
+    {
+      "module": "floorball-goals",
+      "facet": "tag",
+      "phase": "finish",
+      "profiles": {
+        "basic": "off",
+        "extended": "off",
+        "detailed": "all"
+      },
+      "notes": {
+        "de": "„Ins leere Tor“ und „Eigenes Tor leer“ liefert der Saisonmanager pro Schuss.",
+        "en": "“Empty net” and “own net empty” are provided per shot by the German Saisonmanager."
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "id": "shots",
+      "label": {
+        "de": "Schüsse",
+        "en": "Shots"
+      },
+      "definition": {
+        "de": "Alle Schussversuche einschließlich geblockter.",
+        "en": "All shot attempts including blocked ones."
+      },
+      "formula": "count(fb:shot_result)"
+    },
+    {
+      "id": "shots_on_target",
+      "label": {
+        "de": "Schüsse aufs Tor",
+        "en": "Shots on target"
+      },
+      "definition": {
+        "de": "Tore und gehaltene Schüsse.",
+        "en": "Goals plus saved shots."
+      },
+      "formula": "count(fb:shot_result.on_target)"
+    },
+    {
+      "id": "unblocked_shots",
+      "label": {
+        "de": "Ungeblockte Schüsse",
+        "en": "Unblocked shots"
+      },
+      "definition": {
+        "de": "Schüsse ohne die geblockten. Aussagekräftiger für die Abschlussqualität, weil ein Block meist Verdienst der Verteidigung ist.",
+        "en": "Shots excluding blocked ones. More telling about shooting quality, because a block is usually to the defence's credit."
+      },
+      "formula": "count(fb:shot_result.on_target) + count(fb:shot_result.off_target)"
+    },
+    {
+      "id": "shooting_pct",
+      "label": {
+        "de": "Schusseffizienz",
+        "en": "Shooting percentage"
+      },
+      "definition": {
+        "de": "Anteil der Schüsse, die zum Tor führen.",
+        "en": "Share of shots that result in a goal."
+      },
+      "formula": "count(fb:shot_result.on_target.goal) / count(fb:shot_result)"
+    },
+    {
+      "id": "on_target_pct",
+      "label": {
+        "de": "Quote aufs Tor",
+        "en": "On-target percentage"
+      },
+      "definition": {
+        "de": "Anteil der Schüsse, die aufs Tor gehen.",
+        "en": "Share of shots that are on target."
+      },
+      "formula": "count(fb:shot_result.on_target) / count(fb:shot_result)"
+    },
+    {
+      "id": "save_pct",
+      "label": {
+        "de": "Fangquote",
+        "en": "Save percentage"
+      },
+      "definition": {
+        "de": "Anteil der Schüsse aufs Tor, die der Torhüter hält. Aus Sicht der verteidigenden Mannschaft.",
+        "en": "Share of shots on target that the goalkeeper saves. From the defending team's perspective."
+      },
+      "formula": "count(fb:shot_result.on_target.saved) / count(fb:shot_result.on_target)"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "fb:shot_result.on_target",
+      "facet": "shot_result",
+      "label": {
+        "de": "Aufs Tor",
+        "en": "On target",
+        "sv": "På mål",
+        "fi": "Maalia kohti",
+        "cs": "Na branku"
+      },
+      "definition": {
+        "de": "Der Schuss geht ins Tor oder wird vom Torhüter gehalten.",
+        "en": "The shot goes in or is saved by the goalkeeper."
+      },
+      "broader": null,
+      "status": "active",
+      "since": "0.1.0",
+      "replacedBy": null,
+      "mappings": [
+        {
+          "scheme": "saisonmanager",
+          "label": "on_goal",
+          "match": "exactMatch"
+        }
+      ]
+    },
+    {
+      "id": "fb:shot_result.on_target.goal",
+      "facet": "shot_result",
+      "label": {
+        "de": "Tor",
+        "en": "Goal",
+        "sv": "Mål",
+        "fi": "Maali",
+        "cs": "Gól"
+      },
+      "definition": {
+        "de": "Der Schuss führt direkt zum Tor. Wie es dazu kam, beschreibt das Tor-Modul.",
+        "en": "The shot results directly in a goal. The goals module describes how it came about."
+      },
+      "broader": "fb:shot_result.on_target",
+      "status": "active",
+      "since": "0.1.0",
+      "replacedBy": null,
+      "mappings": [
+        {
+          "scheme": "saisonmanager",
+          "label": "result = goal",
+          "match": "exactMatch"
+        }
+      ]
+    },
+    {
+      "id": "fb:shot_result.on_target.saved",
+      "facet": "shot_result",
+      "label": {
+        "de": "Gehalten",
+        "en": "Saved",
+        "sv": "Räddad",
+        "fi": "Torjuttu",
+        "cs": "Chycená"
+      },
+      "definition": {
+        "de": "Der Torhüter hält den Schuss, der sonst ins Tor gegangen wäre.",
+        "en": "The goalkeeper stops a shot that would otherwise have gone in."
+      },
+      "broader": "fb:shot_result.on_target",
+      "status": "active",
+      "since": "0.1.0",
+      "replacedBy": null,
+      "mappings": [
+        {
+          "scheme": "saisonmanager",
+          "label": "result = saved",
+          "match": "exactMatch"
+        }
+      ]
+    },
+    {
+      "id": "fb:shot_result.off_target",
+      "facet": "shot_result",
+      "label": {
+        "de": "Nicht aufs Tor",
+        "en": "Off target",
+        "sv": "Utanför mål",
+        "fi": "Ohi maalin",
+        "cs": "Mimo branku"
+      },
+      "definition": {
+        "de": "Der Schuss verfehlt das Tor, ohne geblockt zu werden.",
+        "en": "The shot misses the goal without being blocked."
+      },
+      "broader": null,
+      "status": "active",
+      "since": "0.1.0",
+      "replacedBy": null
+    },
+    {
+      "id": "fb:shot_result.off_target.wide",
+      "facet": "shot_result",
+      "label": {
+        "de": "Vorbei",
+        "en": "Wide",
+        "sv": "Utanför",
+        "fi": "Ohi",
+        "cs": "Mimo"
+      },
+      "definition": {
+        "de": "Der Schuss geht neben oder über das Tor.",
+        "en": "The shot goes wide of or over the goal."
+      },
+      "broader": "fb:shot_result.off_target",
+      "status": "active",
+      "since": "0.1.0",
+      "replacedBy": null,
+      "mappings": [
+        {
+          "scheme": "saisonmanager",
+          "label": "result = missed",
+          "match": "exactMatch"
+        }
+      ]
+    },
+    {
+      "id": "fb:shot_result.off_target.post",
+      "facet": "shot_result",
+      "label": {
+        "de": "Pfosten oder Latte",
+        "en": "Post or crossbar",
+        "sv": "Stolpe eller ribba",
+        "fi": "Tolppa tai rima",
+        "cs": "Tyč nebo břevno"
+      },
+      "definition": {
+        "de": "Der Schuss trifft Pfosten oder Latte und geht nicht ins Tor. Springt der Ball danach ins Tor, ist es ein Tor.",
+        "en": "The shot hits the post or crossbar and does not go in. If the ball then goes in, it is a goal."
+      },
+      "broader": "fb:shot_result.off_target",
+      "status": "active",
+      "since": "0.1.0",
+      "replacedBy": null,
+      "mappings": [
+        {
+          "scheme": "saisonmanager",
+          "label": "posts",
+          "match": "exactMatch"
+        }
+      ]
+    },
+    {
+      "id": "fb:shot_result.blocked",
+      "facet": "shot_result",
+      "label": {
+        "de": "Geblockt",
+        "en": "Blocked",
+        "sv": "Blockerad",
+        "fi": "Blokattu",
+        "cs": "Zblokovaná"
+      },
+      "definition": {
+        "de": "Ein Feldspieler der verteidigenden Mannschaft hält den Schuss auf, bevor er das Tor erreicht.",
+        "en": "A field player of the defending team stops the shot before it reaches the goal."
+      },
+      "broader": null,
+      "status": "active",
+      "since": "0.1.0",
+      "replacedBy": null,
+      "mappings": [
+        {
+          "scheme": "saisonmanager",
+          "label": "result = blocked",
+          "match": "exactMatch"
+        }
+      ]
+    }
+  ]
+}

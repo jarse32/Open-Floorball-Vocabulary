@@ -6,12 +6,14 @@ Meldungen sind auf Englisch, damit internationale Beitragende sie verstehen.
 Aufruf:
     python scripts/validate.py vocabulary/floorball-goals.json
     python scripts/validate.py vocabulary/floorball-goals.json --previous alte-version.json
+    python scripts/validate.py vocabulary/floorball-shots.json
 
 Mit --previous werden zusätzlich die Änderungsregeln geprüft:
 keine gelöschten IDs, keine Facettenwechsel, Warnung bei geänderter Definition.
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -216,6 +218,70 @@ def check_modules(path: Path, data: dict) -> None:
             errors.append(f"Facet {fid}: ID also used in module {other.name}. Facet IDs must be unique across modules.")
         for cid in own_concepts & {c["id"] for c in od.get("concepts", [])}:
             errors.append(f"{cid}: ID also used in module {other.name}. Reuse it by reference instead of defining it twice.")
+        theirs = {r["id"]: r for r in od.get("rawFields", [])}
+        for r in data.get("rawFields", []):
+            if r["id"] in theirs and theirs[r["id"]] != r:
+                errors.append(f"Raw field {r['id']}: defined differently in module {other.name}. Shared raw fields must be identical.")
+
+
+def check_uses(path: Path, data: dict) -> None:
+    # Merkmale aus anderen Modulen: Quelle muss existieren, Profile und Bedingungen müssen passen
+    own = {f["id"]: f for f in data.get("facets", [])}
+    profiles = [p["id"] for p in data.get("profiles", [])]
+    phases = {ph["id"] for ph in data.get("phases", [])}
+    used: dict[str, dict] = {}
+    concepts = {c["id"]: c for c in data.get("concepts", [])}
+    for u in data.get("uses", []):
+        fid, mod = u["facet"], u["module"]
+        src = path.resolve().parent / f"{mod}.json"
+        if not src.exists():
+            errors.append(f"uses {fid}: module '{mod}' not found ({src.name}).")
+            continue
+        sd = json.loads(src.read_text(encoding="utf-8"))
+        sf = next((f for f in sd.get("facets", []) if f["id"] == fid), None)
+        if sf is None:
+            errors.append(f"uses {fid}: facet not defined in module '{mod}'.")
+            continue
+        if fid in own or fid in used:
+            errors.append(f"uses {fid}: facet is defined or used twice in this module.")
+        if u["phase"] not in phases:
+            errors.append(f"uses {fid}: phase '{u['phase']}' is not declared in phases.")
+        for pid in profiles:
+            if pid not in u["profiles"]:
+                errors.append(f"uses {fid}: no setting for profile '{pid}'.")
+        for pid in u["profiles"]:
+            if pid not in profiles:
+                errors.append(f"uses {fid}: unknown profile '{pid}'.")
+        used[fid] = dict(sf, profiles=u["profiles"], phase=u["phase"])
+        for c in sd.get("concepts", []):
+            if c["facet"] == fid:
+                concepts[c["id"]] = c
+    # Bedingte Merkmale brauchen ihr Bezugsmerkmal im selben Modul, mindestens gleich oft gefragt
+    allf = {**own, **used}
+    for fid, f in used.items():
+        aw = f.get("askWhen")
+        if not aw:
+            continue
+        dep = allf.get(aw["facet"])
+        if dep is None:
+            errors.append(f"uses {fid}: asked only when {aw['facet']} matches, but {aw['facet']} is not part of this module.")
+            continue
+        for pid, v in f["profiles"].items():
+            if v != "off" and dep["profiles"].get(pid) == "off":
+                errors.append(f"uses {fid}: asked in profile '{pid}', but its condition facet {aw['facet']} is off there.")
+    levels = {"off": 0, "top": 1, "all": 2}
+    for fid, f in used.items():
+        vals = [levels[f["profiles"].get(pid, "off")] for pid in profiles]
+        if vals != sorted(vals):
+            warnings.append(f"uses {fid}: a later profile asks for less than an earlier one.")
+    # Kennzahlen dürfen nur bekannte Begriffe zählen
+    for m in data.get("metrics", []):
+        for cid in re.findall(r"fb:[a-z_]+(?:\.[a-z0-9_]+)*", m["formula"]):
+            if cid not in concepts and not any(c["facet"] == cid[3:] for c in concepts.values()):
+                errors.append(f"Metric {m['id']}: unknown term or facet {cid} in formula.")
+    ids = [m["id"] for m in data.get("metrics", [])]
+    if len(ids) != len(set(ids)):
+        errors.append("Metric IDs are not unique.")
 
 
 def check_changes(data: dict, prev: dict) -> None:
@@ -260,6 +326,7 @@ def main() -> int:
     if not errors:
         check_consistency(data)
         check_modules(args.vocabulary, data)
+        check_uses(args.vocabulary, data)
     if args.previous and args.previous.exists() and args.previous.stat().st_size > 0:
         prev = json.loads(args.previous.read_text(encoding="utf-8"))
         check_changes(data, prev)

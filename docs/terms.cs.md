@@ -1,8 +1,12 @@
-# Open Floorball Vocabulary – v0.3.0
+# Open Floorball Vocabulary – v0.4.0
 
-Easier to browse: the [interactive term browser](https://jarse32.github.io/Open-Floorball-Vocabulary/).
+Easier to browse: the [interactive term browser](https://jarse32.github.io/Open-Floorball-Vocabulary/?lang=cs).
 
 Other languages: [English](terms.md) · [Deutsch](begriffe.md) · [Svenska](terms.sv.md) · [Suomi](terms.fi.md)
+
+Modules: **Góly** · [Střely](shots.cs.md)
+
+Controlled vocabulary for describing goals in floorball, organised in attributes.
 
 ⚠️ **Draft translation.** These labels have not been reviewed by native floorball experts yet. Definitions are shown in English. [Help improve them](../../../issues/new/choose).
 
@@ -183,10 +187,11 @@ Situation in which the goal is finished: from possession, directly from a pass, 
 | **Z vedení míčku** | From possession | Shot after receiving the ball or out of a dribble. | `fb:finish.controlled` |
 | **Střela z první** | One-timer | The ball is converted directly from the pass without receiving it. | `fb:finish.one_timer` |
 | **Z voleje** | Volley | The ball is converted out of the air. | `fb:finish.volley` |
-| **Dorážka** | Rebound | Conversion of a ball that has rebounded and become loose, whether off the goalkeeper, the post or a field player. | `fb:finish.rebound` |
+| **Dorážka** | Rebound | Conversion of a ball that has rebounded and become loose, whether off the goalkeeper, the post, a field player or the boards. | `fb:finish.rebound` |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ Po zákroku brankáře | After a save | The ball rebounds off the goalkeeper after a save and is converted. | `fb:finish.rebound.goalie` |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ Od tyče nebo břevna | Off the post or crossbar | The ball rebounds off the post or crossbar and is converted. | `fb:finish.rebound.post` |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ Po zblokování | After a block | The ball rebounds off a field player, usually after a blocked shot, and is converted. | `fb:finish.rebound.block` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ Od mantinelu | Off the boards | The ball rebounds off the boards, for example after a shot wide of the goal, and is converted. | `fb:finish.rebound.board` |
 | **Tečování** | Deflection / tip-in | An attacker deliberately redirects a shot or pass. A ball that first becomes loose and is then converted is a rebound. | `fb:finish.deflection` |
 | **Obejití brankáře** | Deke | The goalkeeper is beaten with a feint and the ball is pushed into the goal. | `fb:finish.deke` |
 | **Objetí branky** | Wraparound | The attacker goes around the goal and finishes from the side. | `fb:finish.wraparound` |

@@ -4,7 +4,7 @@
 
 **Eine gemeinsame Sprache, um Tore im Floorball zu beschreiben** – für Videoanalyse, Statistik-Apps, Training und Forschung.
 
-> **Entwurf zur Diskussion (v0.1).** Begriffe, Struktur und Übersetzungen sind offen für Änderungen. Feedback ist ausdrücklich erwünscht!
+> **Entwurf zur Diskussion (v0.4).** Begriffe, Struktur und Übersetzungen sind offen für Änderungen. Feedback ist ausdrücklich erwünscht!
 
 ### 👉 [Zur Begriffsübersicht](https://jarse32.github.io/Open-Floorball-Vocabulary/?lang=de)
 
@@ -37,7 +37,7 @@ Spielstärke und Spielkontext kommen ohne Klick aus den Ligadaten. Alle Profile 
 
 Das Vokabular beginnt bewusst mit **Toren**. Weitere Bereiche sind denkbar – Spielsysteme, Defensivformationen, Strafen und mehr –, kommen aber Schritt für Schritt dazu, jeweils als eigenes Modul, sobald sich das Tor-Modul bewährt hat.
 
-**Als nächstes Modul geplant: alle Schüsse**, nicht nur Tore. Die meisten Merkmale der Tore passen unverändert auf jeden Schuss, und erst mit allen Schüssen lassen sich Fragen wie *Aus welchen Situationen treffen wir am besten?* oder ein Expected-Goals-Modell beantworten. Ideen für weitere Module sammeln wir in den [Discussions](../../discussions).
+**Neu: das Schussmodul** (Entwurf, v0.1) beschreibt jeden Schussversuch, nicht nur Tore. Neu ist nur das Schussergebnis – aufs Tor (Tor, gehalten), nicht aufs Tor (vorbei, Pfosten) oder geblockt. Spielstärke, Entstehung, Abschluss und Technik kommen aus dem Tor-Modul, damit Schuss und Tor dieselbe Sprache sprechen. Dazu kommen Standard-Kennzahlen wie Schusseffizienz und Fangquote sowie der Abgleich mit den Beta-Schussdaten des Saisonmanagers. Erst mit allen Schüssen lassen sich Fragen wie *Aus welchen Situationen treffen wir am besten?* oder ein Expected-Goals-Modell beantworten. [Zum Schussmodul](https://jarse32.github.io/Open-Floorball-Vocabulary/?lang=de&module=shots). Ideen für weitere Module sammeln wir in den [Discussions](../../discussions).
 
 ## Mitmachen
 
@@ -50,8 +50,9 @@ Kein GitHub- oder JSON-Wissen nötig: Eine gute Definition und ein Videobeispiel
 ## Mehr
 
 - [Wie das Vokabular funktioniert und sich ändert](GOVERNANCE.de.md) – Aufbau, Regeln, Versionierung, Nutzung in Tools
-- Begriffslisten: [Deutsch](docs/begriffe.md) · [English](docs/terms.md) · [Svenska](docs/terms.sv.md) · [Suomi](docs/terms.fi.md) · [Čeština](docs/terms.cs.md)
-- [Abgleich mit der KIHU-Toranalyse](docs/kihu-mapping.md) der WM 2016
+- Tore: [Deutsch](docs/begriffe.md) · [English](docs/terms.md) · [Svenska](docs/terms.sv.md) · [Suomi](docs/terms.fi.md) · [Čeština](docs/terms.cs.md)
+- Schüsse: [Deutsch](docs/schuesse.md) · [English](docs/shots.md) · [Svenska](docs/shots.sv.md) · [Suomi](docs/shots.fi.md) · [Čeština](docs/shots.cs.md)
+- [Abgleich mit anderen Systematiken](docs/mappings.md): KIHU-Toranalyse der WM 2016 und Saisonmanager
 - [Mitwirken](CONTRIBUTING.de.md) · [Changelog](CHANGELOG.md)
 
 **Lizenz:** Das Vokabular steht unter [CC0 1.0](LICENSE) – frei nutzbar für alle, ohne Bedingungen. Die Skripte stehen unter [MIT](LICENSE-CODE). Das Repo enthält keine Spieler- oder Spieldaten.

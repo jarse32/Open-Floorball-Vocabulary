@@ -443,6 +443,74 @@
           }
         }
       }
+    },
+    "uses": {
+      "type": "array",
+      "description": "Attributes reused from another module by reference, with their own profile settings in this module.",
+      "items": {
+        "type": "object",
+        "required": [
+          "module",
+          "facet",
+          "phase",
+          "profiles"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "module": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "facet": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "phase": {
+            "type": "string"
+          },
+          "profiles": {
+            "type": "object",
+            "additionalProperties": {
+              "enum": [
+                "off",
+                "top",
+                "all"
+              ]
+            }
+          },
+          "notes": {
+            "$ref": "#/$defs/i18nFull"
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "definition",
+          "formula"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "label": {
+            "$ref": "#/$defs/i18nFull"
+          },
+          "definition": {
+            "$ref": "#/$defs/i18nFull"
+          },
+          "formula": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }

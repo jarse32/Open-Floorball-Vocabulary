@@ -1,8 +1,12 @@
-# Open Floorball Vocabulary – v0.3.0
+# Open Floorball Vocabulary – v0.4.0
 
-Easier to browse: the [interactive term browser](https://jarse32.github.io/Open-Floorball-Vocabulary/).
+Easier to browse: the [interactive term browser](https://jarse32.github.io/Open-Floorball-Vocabulary/?lang=fi).
 
 Other languages: [English](terms.md) · [Deutsch](begriffe.md) · [Svenska](terms.sv.md) · [Čeština](terms.cs.md)
+
+Modules: **Maalit** · [Laukaukset](shots.fi.md)
+
+Controlled vocabulary for describing goals in floorball, organised in attributes.
 
 ⚠️ **Draft translation.** These labels have not been reviewed by native floorball experts yet. Definitions are shown in English. [Help improve them](../../../issues/new/choose).
 
@@ -183,10 +187,11 @@ Situation in which the goal is finished: from possession, directly from a pass, 
 | **Pallonhallinnasta** | From possession | Shot after receiving the ball or out of a dribble. | `fb:finish.controlled` |
 | **Suoraan syötöstä** | One-timer | The ball is converted directly from the pass without receiving it. | `fb:finish.one_timer` |
 | **Ilmasta** | Volley | The ball is converted out of the air. | `fb:finish.volley` |
-| **Irtopallo** | Rebound | Conversion of a ball that has rebounded and become loose, whether off the goalkeeper, the post or a field player. | `fb:finish.rebound` |
+| **Irtopallo** | Rebound | Conversion of a ball that has rebounded and become loose, whether off the goalkeeper, the post, a field player or the boards. | `fb:finish.rebound` |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ Torjunnan jälkeen | After a save | The ball rebounds off the goalkeeper after a save and is converted. | `fb:finish.rebound.goalie` |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ Tolpasta tai ylärimasta | Off the post or crossbar | The ball rebounds off the post or crossbar and is converted. | `fb:finish.rebound.post` |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ Blokin jälkeen | After a block | The ball rebounds off a field player, usually after a blocked shot, and is converted. | `fb:finish.rebound.block` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ Laidan kautta | Off the boards | The ball rebounds off the boards, for example after a shot wide of the goal, and is converted. | `fb:finish.rebound.board` |
 | **Ohjaus** | Deflection / tip-in | An attacker deliberately redirects a shot or pass. A ball that first becomes loose and is then converted is a rebound. | `fb:finish.deflection` |
 | **Maalivahdin harhautus** | Deke | The goalkeeper is beaten with a feint and the ball is pushed into the goal. | `fb:finish.deke` |
 | **Maalin ympäri** | Wraparound | The attacker goes around the goal and finishes from the side. | `fb:finish.wraparound` |

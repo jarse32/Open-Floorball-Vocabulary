@@ -6,18 +6,20 @@ Diese Seite ist für alle, die Tools auf dem Vokabular bauen oder Änderungen vo
 
 ## Aufbau
 
-Das Vokabular steht in einer Datei, [`vocabulary/floorball-goals.json`](vocabulary/floorball-goals.json), geprüft gegen [`schema/vocabulary.schema.json`](schema/vocabulary.schema.json).
+Das Vokabular steht in Moduldateien in `vocabulary/` – derzeit [`floorball-goals.json`](vocabulary/floorball-goals.json) und [`floorball-shots.json`](vocabulary/floorball-shots.json) –, geprüft gegen [`schema/vocabulary.schema.json`](schema/vocabulary.schema.json).
 
 - **Facetten** – für Nutzer *Merkmale* genannt – sind unabhängige Fragen an ein Tor (Entstehung, Schusstechnik, letzte Vorlage …). Die meisten sind eine Einfachauswahl; Zusatzmerkmale und Fehlerursache sind eine Mehrfachauswahl.
 - **Begriffe** (`concepts`) gehören zu einer Facette und können einen Oberbegriff haben (`broader`). Fein getaggte Daten lassen sich immer auf der höheren Ebene auswerten.
 - **Rohfelder** sind messbare Werte (`pass_count`, `shot_location`, `time_to_goal_s`, `players_involved`), aus denen Kategorien berechnet werden.
 - **Profile** (`basic`, `extended`, `detailed`) legen je Facette fest, ob ein Tool sie abfragt: `off`, `top` (nur oberste Ebene) oder `all`. `askWhen` macht eine Facette bedingt, z. B. wird die Standardsituation nur nach Entstehung = Nach Standard gefragt. `perspective: against` kennzeichnet Facetten nur für Gegentore.
 - **Sprachen** haben einen Status: `required` (Englisch, Deutsch), `reviewed` oder `draft`. Fehlt ein Text, zeigen Tools den englischen.
-- **Mappings** verknüpfen Begriffe mit anderen Systematiken, derzeit der KIHU-Toranalyse der WM 2016. Siehe [docs/kihu-mapping.md](docs/kihu-mapping.md).
+- **Mappings** verknüpfen Begriffe mit anderen Systematiken: der KIHU-Toranalyse der WM 2016 und den Schussdaten des Saisonmanagers. Siehe [docs/mappings.md](docs/mappings.md).
+- **Übernahmen** (`uses`) verwenden eine Facette eines anderen Moduls per ID wieder, mit eigenen Profil-Einstellungen in diesem Modul.
+- **Kennzahlen** (`metrics`) definieren Standardwerte als Formeln über Begriffe, z. B. Fangquote = `count(fb:shot_result.on_target.saved) / count(fb:shot_result.on_target)`. `count(x)` zählt Unterbegriffe mit.
 
 ## Module
 
-Das Vokabular wächst in **Modulen**, eine Datei pro Bereich in `vocabulary/`, jede mit eigener Version. Heute gibt es eines: `floorball-goals.json`. Als nächstes Modul sind alle Schüsse geplant.
+Das Vokabular wächst in **Modulen**, eine Datei pro Bereich in `vocabulary/`, jede mit eigener Version. Heute gibt es zwei: `floorball-goals.json` und `floorball-shots.json`. Jedes Modul hat seine eigene Version; ein GitHub-Release bündelt den aktuellen Stand aller Module.
 
 Ein neues Modul startet nur, wenn
 
@@ -26,7 +28,7 @@ Ein neues Modul startet nur, wenn
 
 Ideen, die beides noch nicht erfüllen, sammeln wir in den Discussions, nicht im Repo.
 
-Alle Module teilen sich einen Namensraum (`fb:`). **Facetten- und Begriffs-IDs sind über alle Module hinweg eindeutig**, das prüft der Validator. Ein Modul kann Facetten und Begriffe eines anderen Moduls über deren IDs wiederverwenden, statt sie zu kopieren. So werden zum Beispiel ein Schuss und ein Tor mit denselben Begriffen beschrieben.
+Alle Module teilen sich einen Namensraum (`fb:`). **Facetten- und Begriffs-IDs sind über alle Module hinweg eindeutig**, das prüft der Validator. Ein Modul übernimmt Facetten eines anderen Moduls über `uses`, statt sie zu kopieren. So werden ein Schuss und ein Tor mit denselben Begriffen beschrieben. Rohfelder, die mehrere Module nutzen, müssen gleich definiert sein; beides prüft der Validator.
 
 ## Regeln für Änderungen
 

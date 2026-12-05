@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/vocabulary.schema.json",
   "namespace": "fb",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "title": {
     "de": "Offenes Floorball-Vokabular",
     "en": "Open Floorball Vocabulary"
@@ -142,6 +142,12 @@
       "title": "Analysis of Goal Scoring in the IFF Men's World Floorball Championships 2016",
       "citation": "Kauppi, J., Vänttinen, T., Häyrinen, M., Speldewinde, D., Kettunen, P., Liljelund, J. & Ollikainen, J. (2018). KIHU – Research Institute for Olympic Sports, Finland.",
       "url": "https://archive.floorball.sport/cloudfront/2018/11/2018_how_to_score_goals_in_floorball_KIHU_2.pdf"
+    },
+    {
+      "id": "saisonmanager",
+      "title": "Saisonmanager API – detailed_stats (beta)",
+      "citation": "Floorball Deutschland: Saisonmanager API v2.10.0 (2026), endpoints games/:id/detailed_stats and leagues/:id/shot_stats. Shot data comes from the beta tablet mode and exists only for selected games. Field values as observed in the API documentation and sample games. Shot coordinates x and y are shares from 0 to 1 of court length and width, x measured from the end line being attacked; converted to shot_location as x = 40 · (1 − x) and y = 20 · y (orientation of y still to be confirmed).",
+      "url": "https://saisonmanager.de"
     }
   ],
   "rawFields": [
@@ -546,7 +552,14 @@
       "broader": null,
       "status": "active",
       "since": "0.1.0",
-      "replacedBy": null
+      "replacedBy": null,
+      "mappings": [
+        {
+          "scheme": "saisonmanager",
+          "label": "situation = even",
+          "match": "relatedMatch"
+        }
+      ]
     },
     {
       "id": "fb:strength.even.5v5",
@@ -571,6 +584,11 @@
           "scheme": "kihu2016",
           "label": "5v5 (special situations overview)",
           "match": "exactMatch"
+        },
+        {
+          "scheme": "saisonmanager",
+          "label": "strength = 5v5",
+          "match": "exactMatch"
         }
       ]
     },
@@ -591,7 +609,14 @@
       "broader": "fb:strength.even",
       "status": "active",
       "since": "0.1.0",
-      "replacedBy": null
+      "replacedBy": null,
+      "mappings": [
+        {
+          "scheme": "saisonmanager",
+          "label": "strength = 4v4",
+          "match": "exactMatch"
+        }
+      ]
     },
     {
       "id": "fb:strength.even.3v3",
@@ -610,7 +635,14 @@
       "broader": "fb:strength.even",
       "status": "active",
       "since": "0.1.0",
-      "replacedBy": null
+      "replacedBy": null,
+      "mappings": [
+        {
+          "scheme": "saisonmanager",
+          "label": "strength = 3v3",
+          "match": "exactMatch"
+        }
+      ]
     },
     {
       "id": "fb:strength.pp",
@@ -635,6 +667,11 @@
           "scheme": "kihu2016",
           "label": "Power play",
           "match": "narrowMatch"
+        },
+        {
+          "scheme": "saisonmanager",
+          "label": "situation = powerplay",
+          "match": "relatedMatch"
         }
       ]
     },
@@ -655,7 +692,14 @@
       "broader": "fb:strength.pp",
       "status": "active",
       "since": "0.1.0",
-      "replacedBy": null
+      "replacedBy": null,
+      "mappings": [
+        {
+          "scheme": "saisonmanager",
+          "label": "strength = 5v4",
+          "match": "exactMatch"
+        }
+      ]
     },
     {
       "id": "fb:strength.pp.5v3",
@@ -674,7 +718,14 @@
       "broader": "fb:strength.pp",
       "status": "active",
       "since": "0.1.0",
-      "replacedBy": null
+      "replacedBy": null,
+      "mappings": [
+        {
+          "scheme": "saisonmanager",
+          "label": "strength = 5v3",
+          "match": "exactMatch"
+        }
+      ]
     },
     {
       "id": "fb:strength.pp.4v3",
@@ -693,7 +744,14 @@
       "broader": "fb:strength.pp",
       "status": "active",
       "since": "0.1.0",
-      "replacedBy": null
+      "replacedBy": null,
+      "mappings": [
+        {
+          "scheme": "saisonmanager",
+          "label": "strength = 4v3",
+          "match": "exactMatch"
+        }
+      ]
     },
     {
       "id": "fb:strength.pp.6v5",
@@ -724,6 +782,11 @@
           "scheme": "kihu2016",
           "label": "Without goalkeeper",
           "match": "broadMatch"
+        },
+        {
+          "scheme": "saisonmanager",
+          "label": "extra_attacker_strength = 6v5",
+          "match": "closeMatch"
         }
       ]
     },
@@ -756,6 +819,11 @@
           "scheme": "kihu2016",
           "label": "Without goalkeeper",
           "match": "broadMatch"
+        },
+        {
+          "scheme": "saisonmanager",
+          "label": "extra_attacker_strength = 6v4",
+          "match": "closeMatch"
         }
       ]
     },
@@ -782,6 +850,11 @@
           "scheme": "kihu2016",
           "label": "Short-handed",
           "match": "narrowMatch"
+        },
+        {
+          "scheme": "saisonmanager",
+          "label": "situation = shorthanded",
+          "match": "relatedMatch"
         }
       ]
     },
@@ -802,7 +875,14 @@
       "broader": "fb:strength.sh",
       "status": "active",
       "since": "0.1.0",
-      "replacedBy": null
+      "replacedBy": null,
+      "mappings": [
+        {
+          "scheme": "saisonmanager",
+          "label": "strength = 4v5",
+          "match": "exactMatch"
+        }
+      ]
     },
     {
       "id": "fb:strength.sh.3v5",
@@ -821,7 +901,14 @@
       "broader": "fb:strength.sh",
       "status": "active",
       "since": "0.1.0",
-      "replacedBy": null
+      "replacedBy": null,
+      "mappings": [
+        {
+          "scheme": "saisonmanager",
+          "label": "strength = 3v5",
+          "match": "exactMatch"
+        }
+      ]
     },
     {
       "id": "fb:strength.sh.3v4",
@@ -840,7 +927,14 @@
       "broader": "fb:strength.sh",
       "status": "active",
       "since": "0.1.0",
-      "replacedBy": null
+      "replacedBy": null,
+      "mappings": [
+        {
+          "scheme": "saisonmanager",
+          "label": "strength = 3v4",
+          "match": "exactMatch"
+        }
+      ]
     },
     {
       "id": "fb:strength.sh.5v6",
@@ -1236,6 +1330,11 @@
           "scheme": "kihu2016",
           "label": "Free hit",
           "match": "exactMatch"
+        },
+        {
+          "scheme": "saisonmanager",
+          "label": "from_free_hit",
+          "match": "closeMatch"
         }
       ]
     },
@@ -1344,6 +1443,11 @@
         {
           "scheme": "kihu2016",
           "label": "Penalty shot",
+          "match": "exactMatch"
+        },
+        {
+          "scheme": "saisonmanager",
+          "label": "from_penalty_shot",
           "match": "exactMatch"
         }
       ]
@@ -2204,8 +2308,8 @@
         "cs": "Dorážka"
       },
       "definition": {
-        "de": "Verwertung eines abgeprallten und dadurch freien Balls, egal ob er vom Torhüter, vom Pfosten oder von einem Feldspieler abgeprallt ist.",
-        "en": "Conversion of a ball that has rebounded and become loose, whether off the goalkeeper, the post or a field player."
+        "de": "Verwertung eines abgeprallten und dadurch freien Balls, egal ob er vom Torhüter, vom Pfosten, von einem Feldspieler oder von der Bande abgeprallt ist.",
+        "en": "Conversion of a ball that has rebounded and become loose, whether off the goalkeeper, the post, a field player or the boards."
       },
       "broader": null,
       "status": "active",
@@ -2274,6 +2378,25 @@
       "broader": "fb:finish.rebound",
       "status": "active",
       "since": "0.2.0",
+      "replacedBy": null
+    },
+    {
+      "id": "fb:finish.rebound.board",
+      "facet": "finish",
+      "label": {
+        "de": "Nach Bande",
+        "en": "Off the boards",
+        "sv": "Retur från sargen",
+        "fi": "Laidan kautta",
+        "cs": "Od mantinelu"
+      },
+      "definition": {
+        "de": "Der Ball prallt von der Bande ab, etwa nach einem Schuss am Tor vorbei, und wird verwertet.",
+        "en": "The ball rebounds off the boards, for example after a shot wide of the goal, and is converted."
+      },
+      "broader": "fb:finish.rebound",
+      "status": "active",
+      "since": "0.4.0",
       "replacedBy": null
     },
     {
@@ -2736,7 +2859,14 @@
       "broader": null,
       "status": "active",
       "since": "0.1.0",
-      "replacedBy": null
+      "replacedBy": null,
+      "mappings": [
+        {
+          "scheme": "saisonmanager",
+          "label": "empty_net",
+          "match": "exactMatch"
+        }
+      ]
     },
     {
       "id": "fb:tag.own_net_empty",
@@ -2755,7 +2885,14 @@
       "broader": null,
       "status": "active",
       "since": "0.1.0",
-      "replacedBy": null
+      "replacedBy": null,
+      "mappings": [
+        {
+          "scheme": "saisonmanager",
+          "label": "extra_attacker",
+          "match": "exactMatch"
+        }
+      ]
     },
     {
       "id": "fb:tag.own_goal",

@@ -6,18 +6,20 @@ This page is for everyone who builds tools on the vocabulary or proposes changes
 
 ## Structure
 
-The vocabulary lives in one file, [`vocabulary/floorball-goals.json`](vocabulary/floorball-goals.json), checked against [`schema/vocabulary.schema.json`](schema/vocabulary.schema.json).
+The vocabulary lives in module files in `vocabulary/` – currently [`floorball-goals.json`](vocabulary/floorball-goals.json) and [`floorball-shots.json`](vocabulary/floorball-shots.json) – checked against [`schema/vocabulary.schema.json`](schema/vocabulary.schema.json).
 
 - **Facets** – shown to users as *attributes* – are independent questions about a goal (origin, shot technique, last pass …). Most are single-select; the additional features and the error cause are multiple choice.
 - **Terms** (`concepts`) belong to one facet and may have a broader term (`broader`). Data tagged at a detailed level can always be analysed at the broader level.
 - **Raw fields** are measurable values (`pass_count`, `shot_location`, `time_to_goal_s`, `players_involved`) from which categories are calculated.
 - **Profiles** (`basic`, `extended`, `detailed`) say per facet whether a tool asks it: `off`, `top` (top level only) or `all`. `askWhen` makes a facet conditional, e.g. the set piece is only asked after origin = set piece. `perspective: against` marks facets only for goals against.
 - **Languages** declare each language's status: `required` (English, German), `reviewed` or `draft`. Tools fall back to English where a text is missing.
-- **Mappings** link terms to other classifications, currently the KIHU goal analysis of the 2016 World Championships. See [docs/kihu-mapping.md](docs/kihu-mapping.md).
+- **Mappings** link terms to other classifications: the KIHU goal analysis of the 2016 World Championships and the shot data of the German Saisonmanager. See [docs/mappings.md](docs/mappings.md).
+- **Uses** (`uses`) reuse a facet of another module by ID, with profile settings of their own in this module.
+- **Metrics** (`metrics`) define standard figures as formulas over terms, e.g. save percentage = `count(fb:shot_result.on_target.saved) / count(fb:shot_result.on_target)`. `count(x)` includes narrower terms.
 
 ## Modules
 
-The vocabulary grows in **modules**, one file per area in `vocabulary/`, each with its own version. Today there is one: `floorball-goals.json`. The next planned module covers all shots.
+The vocabulary grows in **modules**, one file per area in `vocabulary/`, each with its own version. Today there are two: `floorball-goals.json` and `floorball-shots.json`. Each module has its own version; a GitHub release bundles the current state of all modules.
 
 A new module starts only when
 
@@ -26,7 +28,7 @@ A new module starts only when
 
 Ideas that don't meet both yet are collected in Discussions, not in the repository.
 
-Modules share one namespace (`fb:`). **Facet and term IDs are unique across all modules**; the validator checks this. A module may reuse facets and terms of another module by referring to their IDs instead of copying them, so that, for example, a shot and a goal are described with the same terms.
+Modules share one namespace (`fb:`). **Facet and term IDs are unique across all modules**; the validator checks this. A module reuses facets of another module through `uses` instead of copying them, so that a shot and a goal are described with the same terms. Raw fields shared by several modules must be defined identically; the validator checks both.
 
 ## Rules for changes
 

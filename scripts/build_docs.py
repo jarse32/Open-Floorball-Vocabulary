@@ -2,10 +2,11 @@
 """Erzeugt aus dem Vokabular lesbare Markdown-Seiten.
 
 Aufruf:
-    python scripts/build_docs.py vocabulary/floorball-goals.json --all
+    python scripts/build_docs.py --all
     python scripts/build_docs.py vocabulary/floorball-goals.json docs/terms.md en
 
---all schreibt eine Begriffsliste je deklarierter Sprache und docs/kihu-mapping.md.
+--all schreibt für jedes Modul in vocabulary/ eine Begriffsliste je deklarierter Sprache
+und für alle Module zusammen docs/mappings.md.
 Fehlt ein Text in der gewünschten Sprache, wird die englische Fassung verwendet.
 """
 import json
@@ -17,8 +18,10 @@ BROWSER = "https://jarse32.github.io/Open-Floorball-Vocabulary/"
 # Oberflächentexte; Sprachen ohne eigene Einträge nutzen Englisch
 T = {
     "en": {
-        "auto": "Generated from `vocabulary/floorball-goals.json` – please do not edit by hand.",
+        "auto": "Generated from `vocabulary/{src}` – please do not edit by hand.",
         "browser": "Easier to browse: the [interactive term browser]({url}).",
+        "modules": "Modules", "reused": "Reused from the module", "metrics": "Metrics",
+        "metrics_intro": "Standard figures calculated from the terms. `count(x)` counts all tags of term x including its narrower terms.",
         "contents": "Contents", "term": "Term", "def": "Definition", "id": "ID",
         "required": "required", "multi": "multiple choice", "derivable": "derivable from league data",
         "asked": "Asked only if", "against": "Only for goals against.",
@@ -30,8 +33,10 @@ T = {
         "draft": "⚠️ **Draft translation.** These labels have not been reviewed by native floorball experts yet. Definitions are shown in English. [Help improve them](../../../issues/new/choose).",
     },
     "de": {
-        "auto": "Erzeugt aus `vocabulary/floorball-goals.json` – bitte nicht von Hand bearbeiten.",
-        "browser": "Bequemer zum Stöbern: die [interaktive Begriffsübersicht]({url}?lang=de).",
+        "auto": "Erzeugt aus `vocabulary/{src}` – bitte nicht von Hand bearbeiten.",
+        "browser": "Bequemer zum Stöbern: die [interaktive Begriffsübersicht]({url}).",
+        "modules": "Module", "reused": "Übernommen aus dem Modul", "metrics": "Kennzahlen",
+        "metrics_intro": "Standardwerte, die sich aus den Begriffen berechnen. `count(x)` zählt alle Markierungen von Begriff x samt Unterbegriffen.",
         "contents": "Inhalt", "term": "Begriff", "def": "Definition", "id": "ID",
         "required": "Pflicht", "multi": "Mehrfachauswahl", "derivable": "aus Ligadaten ableitbar",
         "asked": "Nur gefragt, wenn", "against": "Nur bei Gegentoren.",
@@ -42,11 +47,28 @@ T = {
         "other": "Andere Sprachen", "draft": "",
     },
 }
-DOC_FILE = {"en": "terms.md", "de": "begriffe.md"}
+VOCAB = Path(__file__).resolve().parent.parent / "vocabulary"
+# Dateinamen der Begriffslisten je Modul; das Tor-Modul behält seine ursprünglichen Namen
+DOC_FILE = {
+    "floorball-goals": ({"en": "terms.md", "de": "begriffe.md"}, "terms"),
+    "floorball-shots": ({"en": "shots.md", "de": "schuesse.md"}, "shots"),
+}
+# Kurzname des Moduls für die Begriffsübersicht (?module=…)
+BROWSER_MODULE = {"floorball-goals": "", "floorball-shots": "shots"}
+# Kurze Modulnamen für die Navigation zwischen den Modulen
+MODULE_NAME = {
+    "floorball-goals": {"de": "Tore", "en": "Goals", "sv": "Mål", "fi": "Maalit", "cs": "Góly"},
+    "floorball-shots": {"de": "Schüsse", "en": "Shots", "sv": "Skott", "fi": "Laukaukset", "cs": "Střely"},
+}
 
 
-def doc_file(code: str) -> str:
-    return DOC_FILE.get(code, f"terms.{code}.md")
+def doc_file(code: str, module: str = "floorball-goals") -> str:
+    names, stem = DOC_FILE.get(module, ({}, module))
+    return names.get(code, f"{stem}.{code}.md")
+
+
+def load_modules() -> dict[str, dict]:
+    return {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in sorted(VOCAB.glob("*.json"))}
 
 
 def esc(s: str) -> str:
@@ -54,8 +76,9 @@ def esc(s: str) -> str:
     return s.replace("|", "\\|")
 
 
-def build_terms(data: dict, dst: str, lang: str) -> None:
+def build_terms(data: dict, dst: str, lang: str, module: str = "floorball-goals", modules: dict | None = None) -> None:
     t = T.get(lang, T["en"])
+    modules = modules or {module: data}
     langs = {l["code"]: l for l in data["languages"]}
     other = "de" if lang == "en" else "en"
 
@@ -64,11 +87,28 @@ def build_terms(data: dict, dst: str, lang: str) -> None:
 
     concepts = data["concepts"]
     by = {c["id"]: c for c in concepts}
-    facets = data["facets"]
-    links = " · ".join(f"[{l['name']}]({doc_file(c)})" for c, l in langs.items() if c != lang)
+    facets = list(data["facets"])
+    used = {}
+    for u in data.get("uses", []):
+        src = modules[u["module"]]
+        f = next(x for x in src["facets"] if x["id"] == u["facet"])
+        # Pflicht gilt nur im eigenen Modul
+        facets.append(dict(f, phase=u["phase"], profiles=u["profiles"], required=False))
+        used[u["facet"]] = u
+        by.update({c["id"]: c for c in src["concepts"] if c["facet"] == u["facet"]})
+    links = " · ".join(f"[{l['name']}]({doc_file(c, module)})" for c, l in langs.items() if c != lang)
+    # Link zur Begriffsübersicht mit Sprache und Modul
+    q = "&".join(x for x in (f"lang={lang}" if lang != "en" else "",
+                             f"module={BROWSER_MODULE.get(module)}" if BROWSER_MODULE.get(module) else "") if x)
+    mname = lambda mid: tr(MODULE_NAME.get(mid, {"en": mid}))
+    mods = " · ".join(f"**{mname(mid)}**" if mid == module else f"[{mname(mid)}]({doc_file(lang, mid)})"
+                      for mid in modules)
 
     L = [f"# {tr(data['title'])} – v{data['version']}", "",
-         t["browser"].format(url=BROWSER), "", f"{t['other']}: {links}", ""]
+         t["browser"].format(url=BROWSER + ("?" + q if q else "")), "", f"{t['other']}: {links}", "",
+         f"{t['modules']}: {mods}", ""]
+    if len(modules) > 1 and data.get("description"):
+        L += [tr(data["description"]), ""]
     if langs.get(lang, {}).get("status") == "draft":
         L += [T["en"]["draft"], ""]
 
@@ -77,7 +117,8 @@ def build_terms(data: dict, dst: str, lang: str) -> None:
     for ph in data.get("phases", []):
         items = " · ".join(f"[{tr(f['label'])}](#{f['id']})" for f in facets if f.get("phase") == ph["id"])
         L.append(f"- **{tr(ph['label'])}:** {items}")
-    L += [f"- [{t['profiles']}](#profiles) · [{t['raw']}](#raw-fields)", ""]
+    extra = f" · [{t['metrics']}](#metrics)" if data.get("metrics") else ""
+    L += [f"- [{t['profiles']}](#profiles) · [{t['raw']}](#raw-fields){extra}", ""]
 
     # Facetten je Phase, Begriffe als Tabelle
     for ph in data.get("phases", []):
@@ -99,6 +140,12 @@ def build_terms(data: dict, dst: str, lang: str) -> None:
                 L += [f"_{t['asked']} {fl} = {names}._", ""]
             if f.get("perspective") == "against":
                 L += [f"_{t['against']}_", ""]
+            if f["id"] in used:
+                u = used[f["id"]]
+                src = modules[u["module"]]
+                L += [f"{t['reused']} [{mname(u['module'])}]({doc_file(lang, u['module'])}#{f['id']})."
+                      + (f" {tr(u['notes'])}" if u.get("notes") else ""), ""]
+                continue
             L += [f"| {t['term']} | {langs[other]['name']} | {t['def']} | {t['id']} |", "|---|---|---|---|"]
             items = [c for c in concepts if c["facet"] == f["id"]]
 
@@ -142,22 +189,32 @@ def build_terms(data: dict, dst: str, lang: str) -> None:
     for r in data.get("rawFields", []):
         L.append(f"- **`{r['id']}`** – {tr(r['label'])}: {tr(r['definition'])}")
 
-    L += ["", "---", f"_{t['auto']}_"]
+    # Kennzahlen
+    if data.get("metrics"):
+        L += ["", '<a id="metrics"></a>', f"## {t['metrics']}", "", t["metrics_intro"], ""]
+        for m in data["metrics"]:
+            L.append(f"- **{tr(m['label'])}** (`{m['id']}`): {tr(m['definition'])}  \n  `{m['formula']}`")
+
+    L += ["", "---", "_" + t["auto"].format(src=module + ".json") + "_"]
     Path(dst).parent.mkdir(parents=True, exist_ok=True)
     Path(dst).write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"Docs written: {dst}")
 
 
-def build_mapping(data: dict, dst: str) -> None:
-    # Abgleichstabellen je externem Schema, zweisprachig
-    concepts = data["concepts"]
-    facets = {f["id"]: f for f in data["facets"]}
+def build_mapping(modules: dict[str, dict], dst: str) -> None:
+    # Abgleichstabellen je externem Schema über alle Module, zweisprachig
+    concepts = [c for m in modules.values() for c in m["concepts"]]
+    facets = {f["id"]: f for m in modules.values() for f in m["facets"]}
+    schemes = {}
+    for m in modules.values():
+        for sch in m.get("mappingSchemes", []):
+            schemes.setdefault(sch["id"], sch)
     L = ["# Alignment with external classifications / Abgleich mit externen Systematiken", "",
          "Relations follow SKOS: `exactMatch` same meaning · `closeMatch` very similar · "
          "`broadMatch` external term is broader · `narrowMatch` external term is narrower · `relatedMatch` related.", "",
          "Beziehungen nach SKOS: `exactMatch` gleiche Bedeutung · `closeMatch` sehr ähnlich · "
          "`broadMatch` externer Begriff weiter gefasst · `narrowMatch` externer Begriff enger gefasst · `relatedMatch` verwandt.", ""]
-    for s in data.get("mappingSchemes", []):
+    for s in schemes.values():
         L += [f"## {s['title']}", "", s["citation"], ""]
         if s.get("url"):
             L += [f"Source / Quelle: {s['url']}", ""]
@@ -168,21 +225,23 @@ def build_mapping(data: dict, dst: str) -> None:
                      f"{facets[c['facet']]['label']['en']} | `{c['id']}` |")
         mapped = {c["id"] for _, _, c in rows}
         L += ["", f"{len(mapped)} of {len(concepts)} terms are linked to this classification.", ""]
-    L += ["---", "_Generated from `vocabulary/floorball-goals.json` – please do not edit by hand._"]
+    L += ["---", "_Generated from " + ", ".join(f"`vocabulary/{n}.json`" for n in modules) + " – please do not edit by hand._"]
     Path(dst).write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"Docs written: {dst}")
 
 
-def main_all(src: str) -> None:
-    data = json.loads(Path(src).read_text(encoding="utf-8"))
-    for l in data["languages"]:
-        build_terms(data, f"docs/{doc_file(l['code'])}", l["code"])
-    build_mapping(data, "docs/kihu-mapping.md")
+def main_all() -> None:
+    modules = load_modules()
+    for name, data in modules.items():
+        for l in data["languages"]:
+            build_terms(data, f"docs/{doc_file(l['code'], name)}", l["code"], name, modules)
+    build_mapping(modules, "docs/mappings.md")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) >= 3 and sys.argv[2] == "--all":
-        main_all(sys.argv[1])
+    if "--all" in sys.argv:
+        main_all()
     else:
         src, dst, lang = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else "en")
-        build_terms(json.loads(Path(src).read_text(encoding="utf-8")), dst, lang)
+        name = Path(src).stem
+        build_terms(json.loads(Path(src).read_text(encoding="utf-8")), dst, lang, name, load_modules())

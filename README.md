@@ -4,7 +4,7 @@
 
 **A shared language for describing goals in floorball** – for video analysis, statistics apps, coaching and research.
 
-> **Draft for discussion (v0.1).** Terms, structure and translations are open for change. Feedback is very welcome!
+> **Draft for discussion (v0.4).** Terms, structure and translations are open for change. Feedback is very welcome!
 
 ### 👉 [Open the term browser](https://jarse32.github.io/Open-Floorball-Vocabulary/)
 
@@ -37,7 +37,7 @@ Strength state and game context come from league data without a click. All profi
 
 The vocabulary deliberately starts with **goals**. More areas are conceivable – tactical systems, defensive formations, penalties and more – but they will be added step by step, each as its own module, once the goal module has proven itself.
 
-**Next planned module: all shots**, not only goals. Most goal attributes apply unchanged to every shot, and only with all shots can questions like *from which situations do we score best?* or an expected-goals model be answered. Ideas for further modules are collected in [Discussions](../../discussions).
+**New: the shots module** (draft, v0.1) describes every shot attempt, not only goals. Only the shot result is new – on target (goal, saved), off target (wide, post) or blocked. Strength state, origin, finish and technique are reused from the goals module, so a shot and a goal speak the same language. It also defines standard metrics such as shooting and save percentage, and aligns with the beta shot data of the German Saisonmanager. Only with all shots can questions like *from which situations do we score best?* or an expected-goals model be answered. [Browse the shots module](https://jarse32.github.io/Open-Floorball-Vocabulary/?module=shots). Ideas for further modules are collected in [Discussions](../../discussions).
 
 ## Get involved
 
@@ -50,8 +50,9 @@ No GitHub or JSON skills needed: a good definition and a video example help most
 ## More
 
 - [How the vocabulary works and changes](GOVERNANCE.md) – structure, rules, versioning, using it in a tool
-- Term lists: [English](docs/terms.md) · [Deutsch](docs/begriffe.md) · [Svenska](docs/terms.sv.md) · [Suomi](docs/terms.fi.md) · [Čeština](docs/terms.cs.md)
-- [Alignment with the KIHU goal analysis](docs/kihu-mapping.md) of the 2016 World Floorball Championships
+- Goals: [English](docs/terms.md) · [Deutsch](docs/begriffe.md) · [Svenska](docs/terms.sv.md) · [Suomi](docs/terms.fi.md) · [Čeština](docs/terms.cs.md)
+- Shots: [English](docs/shots.md) · [Deutsch](docs/schuesse.md) · [Svenska](docs/shots.sv.md) · [Suomi](docs/shots.fi.md) · [Čeština](docs/shots.cs.md)
+- [Alignment with other classifications](docs/mappings.md): the KIHU goal analysis of the 2016 World Floorball Championships and the German Saisonmanager
 - [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 **License:** the vocabulary is [CC0 1.0](LICENSE) – free to use for anyone, without conditions. Scripts are [MIT](LICENSE-CODE). The repository contains no player or game data.

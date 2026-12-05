@@ -11,14 +11,14 @@ Most contributions are proposals for new or changed terms. There are [issue temp
 ## The direct way: pull request
 
 1. Fork the repository and create a branch.
-2. Edit `vocabulary/floorball-goals.json`:
+2. Edit the module file in `vocabulary/` (e.g. `floorball-goals.json`):
    - **New term:** add an entry with a new ID, label and definition in German **and** English, `since` = new version, `status: active`, `replacedBy: null`.
    - **Retire a term:** `status: deprecated`, `deprecatedIn` = new version, optionally `replacedBy` with the target ID.
    - **Bump the version** at the top of the file (see README).
 3. Validate locally and regenerate the docs:
    ```bash
    python scripts/validate.py vocabulary/floorball-goals.json
-   python scripts/build_docs.py vocabulary/floorball-goals.json --all
+   python scripts/build_docs.py --all
    ```
 4. Add an entry with a short reason to `CHANGELOG.md`.
 5. Open a pull request and reference the related issue.

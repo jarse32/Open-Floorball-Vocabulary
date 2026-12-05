@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p _site
           cp site/index.html _site/
-          cp vocabulary/floorball-goals.json _site/
+          cp vocabulary/*.json _site/
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5

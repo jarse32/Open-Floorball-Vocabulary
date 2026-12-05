@@ -11,14 +11,14 @@ Die meisten Beiträge sind Vorschläge für neue oder geänderte Begriffe. Dafü
 ## Der direkte Weg: Pull Request
 
 1. Fork anlegen und Branch erstellen.
-2. `vocabulary/floorball-goals.json` bearbeiten:
+2. die Moduldatei in `vocabulary/` (z. B. `floorball-goals.json`) bearbeiten:
    - **Neuer Begriff:** Eintrag mit neuer ID anlegen, Bezeichnung und Definition auf Deutsch **und** Englisch, `since` = neue Version, `status: active`, `replacedBy: null`.
    - **Begriff stilllegen:** `status: deprecated`, `deprecatedIn` = neue Version, ggf. `replacedBy` mit der Ziel-ID.
    - **Versionsnummer** oben in der Datei erhöhen (siehe README).
 3. Lokal prüfen und Doku neu erzeugen:
    ```bash
    python scripts/validate.py vocabulary/floorball-goals.json
-   python scripts/build_docs.py vocabulary/floorball-goals.json --all
+   python scripts/build_docs.py --all
    ```
 4. Eintrag in `CHANGELOG.md` mit kurzer Begründung ergänzen.
 5. Pull Request öffnen und auf das zugehörige Issue verweisen.

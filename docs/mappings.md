@@ -72,7 +72,42 @@ Source / Quelle: https://archive.floorball.sport/cloudfront/2018/11/2018_how_to_
 | Without goalkeeper | broadMatch | 5 on 6 (empty net) | 5 gegen 6 (leeres Tor) | Strength state | `fb:strength.sh.5v6` |
 | Zorro / oldtimer from behind goal | exactMatch | Airhook / Zorro | Zorro | Finishing situation | `fb:finish.zorro` |
 
-57 of 113 terms are linked to this classification.
+57 of 121 terms are linked to this classification.
+
+## Saisonmanager API – detailed_stats (beta)
+
+Floorball Deutschland: Saisonmanager API v2.10.0 (2026), endpoints games/:id/detailed_stats and leagues/:id/shot_stats. Shot data comes from the beta tablet mode and exists only for selected games. Field values as observed in the API documentation and sample games. Shot coordinates x and y are shares from 0 to 1 of court length and width, x measured from the end line being attacked; converted to shot_location as x = 40 · (1 − x) and y = 20 · y (orientation of y still to be confirmed).
+
+Source / Quelle: https://saisonmanager.de
+
+| External term | Relation | Term (EN) | Begriff (DE) | Attribute | ID |
+|---|---|---|---|---|---|
+| empty_net | exactMatch | Empty net | Ins leere Tor | Additional features | `fb:tag.empty_net` |
+| extra_attacker | exactMatch | Own net empty | Eigenes Tor leer | Additional features | `fb:tag.own_net_empty` |
+| extra_attacker_strength = 6v4 | closeMatch | 6 on 4 | 6 gegen 4 | Strength state | `fb:strength.pp.6v4` |
+| extra_attacker_strength = 6v5 | closeMatch | 6 on 5 | 6 gegen 5 | Strength state | `fb:strength.pp.6v5` |
+| from_free_hit | closeMatch | Free hit | Freischlag | Set piece | `fb:setpiece.free_hit` |
+| from_penalty_shot | exactMatch | Penalty shot | Penalty | Set piece | `fb:setpiece.penalty_shot` |
+| on_goal | exactMatch | On target | Aufs Tor | Shot result | `fb:shot_result.on_target` |
+| posts | exactMatch | Post or crossbar | Pfosten oder Latte | Shot result | `fb:shot_result.off_target.post` |
+| result = blocked | exactMatch | Blocked | Geblockt | Shot result | `fb:shot_result.blocked` |
+| result = goal | exactMatch | Goal | Tor | Shot result | `fb:shot_result.on_target.goal` |
+| result = missed | exactMatch | Wide | Vorbei | Shot result | `fb:shot_result.off_target.wide` |
+| result = saved | exactMatch | Saved | Gehalten | Shot result | `fb:shot_result.on_target.saved` |
+| situation = even | relatedMatch | Even strength | Gleichzahl | Strength state | `fb:strength.even` |
+| situation = powerplay | relatedMatch | Power play | Überzahl | Strength state | `fb:strength.pp` |
+| situation = shorthanded | relatedMatch | Shorthanded | Unterzahl | Strength state | `fb:strength.sh` |
+| strength = 3v3 | exactMatch | 3 on 3 | 3 gegen 3 | Strength state | `fb:strength.even.3v3` |
+| strength = 3v4 | exactMatch | 3 on 4 | 3 gegen 4 | Strength state | `fb:strength.sh.3v4` |
+| strength = 3v5 | exactMatch | 3 on 5 | 3 gegen 5 | Strength state | `fb:strength.sh.3v5` |
+| strength = 4v3 | exactMatch | 4 on 3 | 4 gegen 3 | Strength state | `fb:strength.pp.4v3` |
+| strength = 4v4 | exactMatch | 4 on 4 | 4 gegen 4 | Strength state | `fb:strength.even.4v4` |
+| strength = 4v5 | exactMatch | 4 on 5 | 4 gegen 5 | Strength state | `fb:strength.sh.4v5` |
+| strength = 5v3 | exactMatch | 5 on 3 | 5 gegen 3 | Strength state | `fb:strength.pp.5v3` |
+| strength = 5v4 | exactMatch | 5 on 4 | 5 gegen 4 | Strength state | `fb:strength.pp.5v4` |
+| strength = 5v5 | exactMatch | 5 on 5 | 5 gegen 5 | Strength state | `fb:strength.even.5v5` |
+
+24 of 121 terms are linked to this classification.
 
 ---
-_Generated from `vocabulary/floorball-goals.json` – please do not edit by hand._
+_Generated from `vocabulary/floorball-goals.json`, `vocabulary/floorball-shots.json` – please do not edit by hand._

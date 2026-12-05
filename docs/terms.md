@@ -1,8 +1,12 @@
-# Open Floorball Vocabulary – v0.3.0
+# Open Floorball Vocabulary – v0.4.0
 
 Easier to browse: the [interactive term browser](https://jarse32.github.io/Open-Floorball-Vocabulary/).
 
 Other languages: [Deutsch](begriffe.md) · [Svenska](terms.sv.md) · [Suomi](terms.fi.md) · [Čeština](terms.cs.md)
+
+Modules: **Goals** · [Shots](shots.md)
+
+Controlled vocabulary for describing goals in floorball, organised in attributes.
 
 ## Contents
 
@@ -181,10 +185,11 @@ Situation in which the goal is finished: from possession, directly from a pass, 
 | **From possession** | Aus der Ballführung | Shot after receiving the ball or out of a dribble. | `fb:finish.controlled` |
 | **One-timer** | Direktabnahme | The ball is converted directly from the pass without receiving it. | `fb:finish.one_timer` |
 | **Volley** | Volley | The ball is converted out of the air. | `fb:finish.volley` |
-| **Rebound** | Nachschuss | Conversion of a ball that has rebounded and become loose, whether off the goalkeeper, the post or a field player. | `fb:finish.rebound` |
+| **Rebound** | Nachschuss | Conversion of a ball that has rebounded and become loose, whether off the goalkeeper, the post, a field player or the boards. | `fb:finish.rebound` |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ After a save | Nach Torhüterparade | The ball rebounds off the goalkeeper after a save and is converted. | `fb:finish.rebound.goalie` |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ Off the post or crossbar | Nach Pfosten oder Latte | The ball rebounds off the post or crossbar and is converted. | `fb:finish.rebound.post` |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ After a block | Nach Block | The ball rebounds off a field player, usually after a blocked shot, and is converted. | `fb:finish.rebound.block` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ Off the boards | Nach Bande | The ball rebounds off the boards, for example after a shot wide of the goal, and is converted. | `fb:finish.rebound.board` |
 | **Deflection / tip-in** | Ablenkung | An attacker deliberately redirects a shot or pass. A ball that first becomes loose and is then converted is a rebound. | `fb:finish.deflection` |
 | **Deke** | Ausspielen | The goalkeeper is beaten with a feint and the ball is pushed into the goal. | `fb:finish.deke` |
 | **Wraparound** | Ums Tor | The attacker goes around the goal and finishes from the side. | `fb:finish.wraparound` |

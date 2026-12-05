@@ -23,20 +23,25 @@ jobs:
 
       - run: pip install jsonschema
 
-      # Vorherige Version holen: bei PRs der Zielbranch, bei Pushes der vorige Commit
-      - name: Get previous version
+      # Jedes Modul gegen seine vorherige Fassung prüfen: bei PRs der Zielbranch, bei Pushes der vorige Commit
+      - name: Validate all modules
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             BASE="origin/${{ github.base_ref }}"
           else
             BASE="${{ github.event.before }}"
           fi
-          git show "$BASE:vocabulary/floorball-goals.json" > /tmp/previous.json 2>/dev/null || : > /tmp/previous.json
-
-      - name: Validate
-        run: python scripts/validate.py vocabulary/floorball-goals.json --previous /tmp/previous.json
+          status=0
+          for f in vocabulary/*.json; do
+            echo "::group::$f"
+            git show "$BASE:$f" > /tmp/previous.json 2>/dev/null || : > /tmp/previous.json
+            python scripts/validate.py "$f" --previous /tmp/previous.json || status=1
+            echo "::endgroup::"
+          done
+          exit $status
 
       - name: Build docs and check they are up to date
         run: |
-          python scripts/build_docs.py vocabulary/floorball-goals.json --all
-          git diff --exit-code docs/ || (echo "::error::Docs are outdated. Run 'python scripts/build_docs.py vocabulary/floorball-goals.json --all' and commit the result." && exit 1)
+          python scripts/build_docs.py --all
+          git add -N docs/
+          git diff --exit-code docs/ || (echo "::error::Docs are outdated. Run 'python scripts/build_docs.py --all' and commit the result." && exit 1)
